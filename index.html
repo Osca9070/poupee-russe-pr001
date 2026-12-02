@@ -152,6 +152,18 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
 .love .photo-scatter figure{border-color:#252522}
 @media(max-width:700px){.photo-scatter{min-height:410px;margin-top:5vh}.photo-scatter .p1{width:45%;height:58%;left:1%;top:8%}.photo-scatter .p2{width:40%;height:50%;left:39%;top:0}.photo-scatter .p3{width:45%;height:56%;right:0;top:24%}.photo-scatter .p4{width:36%;height:34%;left:8%;bottom:0}.photo-scatter .p5{width:35%;height:34%;right:6%;bottom:-2%}.photo-scatter .p6{width:28%;height:30%;right:0;top:-6%}.photo-scatter .p7{width:29%;height:32%;left:0;bottom:4%}.photo-scatter .p8{width:34%;height:35%;right:24%;top:37%}.photo-scatter .p9{width:35%;height:32%;left:35%;bottom:-5%}.photo-scatter .p10{width:35%;height:32%;right:0;bottom:-6%}}
 
+
+/* FASHION / real-world collage fragments — source images, not generated */
+.fashion-debris{position:relative;min-height:210px;margin:5vh 0 1vh;display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,34px);isolation:isolate}
+.fashion-debris figure{position:relative;margin:0;box-shadow:10px 12px 0 rgba(0,0,0,.32);overflow:hidden;border:5px solid var(--paper);background:#111}
+.fashion-debris img{display:block;width:100%;height:100%;object-fit:cover}
+.fashion-debris figcaption{position:absolute;left:0;right:0;bottom:0;padding:20px 8px 7px;background:linear-gradient(transparent,rgba(0,0,0,.88));font-size:8px;line-height:1.35;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.debris-torn{width:34%;height:175px;transform:rotate(-5deg)}
+.debris-orb{width:24%;height:165px;transform:rotate(6deg);z-index:2}
+.debris-glass{width:23%;height:150px;transform:rotate(-3deg)}
+.chain-rail{position:absolute;right:-2.2vw;top:-18px;bottom:-18px;width:clamp(32px,5vw,68px);z-index:4;opacity:.82;background-image:url('https://lpc.opengameart.org/sites/default/files/chain.png');background-size:100% auto;background-repeat:repeat-y;background-position:center;filter:grayscale(1) brightness(1.45) contrast(1.2);mix-blend-mode:screen;pointer-events:none}
+@media(max-width:700px){.fashion-debris{min-height:150px;gap:8px;margin:4vh 0}.debris-torn{width:38%;height:130px}.debris-orb{width:30%;height:125px}.debris-glass{width:24%;height:112px}.chain-rail{right:-3vw;width:34px}}
+
 </style>
 </head>
 <body>
@@ -184,6 +196,14 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
 <figure class="p4"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Albi-cathedral-choir-screen-gothic-sculpture.jpg" alt="Détail sculpté de la cathédrale d'Albi"><figcaption>Stone / detail</figcaption></figure>
 <figure class="p5"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Beat_the_Whites_with_the_Red_Wedge.png" alt="Affiche d'El Lissitzky de 1919"><figcaption>El Lissitzky / 1919</figcaption></figure>
 </div>
+
+<div class="fashion-debris" aria-label="Fragments photographiques et textures d'archive">
+  <span class="chain-rail" aria-hidden="true"></span>
+  <figure class="debris-torn"><img src="https://upload.wikimedia.org/wikipedia/commons/e/ee/Torn_Ripped_Wrinkled_Damaged_Paper_Free_High_Resolution_Texture_Creative_Commons_%288077074905%29.jpg" alt="Photographie d'une feuille de papier froissée et déchirée, Pink Sherbet Photography"><figcaption>Paper fragment / Pink Sherbet Photography / CC BY 2.0</figcaption></figure>
+  <figure class="debris-orb"><img src="https://upload.wikimedia.org/wikipedia/commons/5/58/Vivienne_Westwood_Shop_with_Orb_logo_above_brand_name_in_typical_letters.jpg" alt="Photographie de l'enseigne Vivienne Westwood avec son orb à Cardiff, Seth Whales"><figcaption>Vivienne Westwood Orb / Cardiff / Seth Whales / CC BY-SA 3.0</figcaption></figure>
+  <figure class="debris-glass"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Bordures_d%C3%A9coratives.jpg" alt="Détails d'ornements de vitraux gothiques des XIIIe et XIVe siècles"><figcaption>Gothic glass details / Strasbourg / domaine public</figcaption></figure>
+</div>
+
 <a class="source" href="https://www.vam.ac.uk/info/collection-selection-boxes-fashion-photography-1910-present" target="_blank" rel="noopener noreferrer">V&A / Fashion photography archive ↗</a>
 </section>
 <section class="redfield" id="avant-garde">
@@ -245,12 +265,20 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
 <li>Marc-Julien-Photography, <i>Albi Cathedral gothic choir screen</i>, 2025 — CC0 1.0.</li>
 <li>El Lissitzky, <i>Beat the Whites with the Red Wedge</i>, 1919 — domaine public.</li>
 <li>Jon Sullivan, <i>Highgate Cemetery Angel Statue</i>, 2016 — CC0 1.0.</li>
+<li>Pink Sherbet Photography, <i>Torn Ripped Wrinkled Damaged Paper</i>, 2012 — CC BY 2.0.</li>
+<li>Seth Whales, <i>Vivienne Westwood Shop with Orb logo</i>, Cardiff, 2014 — CC BY-SA 3.0.</li>
+<li><i>Bordures décoratives</i>, fragments de vitraux gothiques, XIIIe–XIVe siècles — domaine public.</li>
+<li>Tapio, <i>Tiling Chain Texture</i>, 2012 — CC0.</li>
 </ul><p style="font-size:9px;line-height:1.6">Les liens des crédits ouvrent les fiches de source et les licences. Images intégrées depuis Wikimedia Commons ; les fichiers originaux restent hébergés par leurs dépôts.</p>
 <a href="https://www.londonmuseum.org.uk/collections/v/object-800616/punks-at-a-festival/">Henry Grant / London Museum</a> ·
 <a href="https://commons.wikimedia.org/wiki/File:Punk_girl.jpg">Charlie Llewellin</a> ·
 <a href="https://commons.wikimedia.org/wiki/File:Albi-cathedral-choir-screen-gothic-sculpture.jpg">Marc-Julien-Photography</a> ·
 <a href="https://commons.wikimedia.org/wiki/File:Beat_the_Whites_with_the_Red_Wedge.png">El Lissitzky</a> ·
-<a href="https://commons.wikimedia.org/wiki/File:Highgate_Cemetery_Angel_Statue.png">Jon Sullivan</a>
+<a href="https://commons.wikimedia.org/wiki/File:Highgate_Cemetery_Angel_Statue.png">Jon Sullivan</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Torn_Ripped_Wrinkled_Damaged_Paper_Free_High_Resolution_Texture_Creative_Commons_(8077074905).jpg">Pink Sherbet Photography</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Vivienne_Westwood_Shop_with_Orb_logo_above_brand_name_in_typical_letters.jpg">Seth Whales / Orb</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Bordures_d%C3%A9coratives.jpg">Gothic glass details</a> ·
+<a href="https://opengameart.org/content/tiling-chain-texture">Tapio / chain texture</a>
 </section>
 <footer><span>POUPÉE RUSSE / PR—001</span><span>Prototype de prévisualisation — non publié</span></footer>
 </body>
