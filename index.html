@@ -1,66 +1,108 @@
-
 <!doctype html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>POUPÉE RUSSE — PR001</title>
+<meta name="theme-color" content="#171717">
+<title>POUPÉE RUSSE — PR—001</title>
 <style>
+:root{--ink:#171717;--paper:#e9e5dc;--red:#d52c25;--line:rgba(233,229,220,.28)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#171717;color:#e9e5dc;font-family:Arial,sans-serif}
-header{padding:20px 6%;border-bottom:1px solid #555;display:flex;justify-content:space-between;font-size:12px;letter-spacing:2px}
-section{min-height:90vh;padding:10vh 8%;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid #555}
-small{letter-spacing:3px;color:#d52c25}
-h1{font-size:clamp(65px,15vw,180px);line-height:.8;letter-spacing:-9px;margin:35px 0}
-h1 span,h2 span{color:#d52c25}
-h2{font-size:clamp(55px,12vw,130px);letter-spacing:-6px;margin:25px 0}
-p{font-size:19px;line-height:1.6;max-width:550px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:Arial,Helvetica,sans-serif}
 a{color:inherit}
-.cover{min-height:90vh}
-.red{background:#d52c25;color:#171717}
-.red small{color:#171717}
-.card{border:1px solid currentColor;padding:25px;max-width:650px;margin-top:30px}
-footer{padding:30px 8%;font-size:11px;letter-spacing:2px}
+.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 5vw;background:rgba(23,23,23,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.brand,.topnote,.eyebrow,.index,.nav a,footer{font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.brand{font-weight:700;text-decoration:none;white-space:nowrap}
+.topnote{color:#aaa;text-align:right}
+nav{display:flex;gap:18px;flex-wrap:wrap;padding:13px 5vw;border-bottom:1px solid var(--line)}
+nav a{text-decoration:none;color:#aaa;font-size:9px;letter-spacing:.13em}
+nav a:hover,nav a:focus{color:var(--paper)}
+section{position:relative;min-height:88vh;padding:clamp(70px,12vh,150px) 8vw;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--line);overflow:hidden}
+.hero{min-height:calc(100svh - 100px)}
+.eyebrow{color:var(--red);margin:0 0 24px}
+h1,h2{font-weight:800;text-transform:uppercase;line-height:.78;letter-spacing:-.085em;margin:0}
+h1{font-size:clamp(76px,17vw,230px)}
+h2{font-size:clamp(64px,13vw,170px)}
+h1 span,.red h2 span{color:var(--red)}
+.index{margin-top:42px;color:#999}
+.mark{position:absolute;right:8vw;bottom:9vh;color:var(--red);font-size:clamp(40px,8vw,110px);font-weight:800;letter-spacing:-.08em}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.section-number{font-size:12px;letter-spacing:.18em;color:#999}
+.red{background:var(--red);color:var(--ink)}
+.red .eyebrow,.red .section-number{color:rgba(23,23,23,.65)}
+.red h2 span{color:var(--paper)}
+.archive-slot{margin-top:clamp(45px,8vh,90px);max-width:760px;border:1px solid currentColor;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.slot-label{font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.slot-state{font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.65;text-align:right}
+.source{display:inline-block;margin-top:18px;font-size:11px;letter-spacing:.08em;text-decoration-thickness:1px;text-underline-offset:4px}
+.love{min-height:100svh}
+.love .dedication{margin-top:55px;padding:28px;border:1px solid var(--line);max-width:680px}
+.love .dedication strong{display:block;color:var(--red);font-size:clamp(42px,8vw,92px);letter-spacing:-.07em;line-height:.9}
+footer{padding:26px 8vw;color:#999;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:640px){
+ .topbar{padding:15px 6vw}
+ .topnote{font-size:8px;max-width:135px}
+ nav{gap:12px;padding:12px 6vw}
+ nav a{font-size:8px}
+ section{padding:90px 7vw;min-height:78svh}
+ h1{font-size:clamp(70px,19vw,125px);letter-spacing:-.09em}
+ h2{font-size:clamp(58px,15vw,100px)}
+ .mark{right:7vw;bottom:6vh}
+ .archive-slot{padding:18px;align-items:flex-start;flex-direction:column;gap:12px}
+ .slot-state{text-align:left}
+ footer{padding:22px 7vw}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header><strong>PR—001</strong><span>POUPÉE RUSSE / DIGITAL ARCHIVE</span></header>
-<section class="cover" id="index">
-<small>ARCHIVE Nº 001 — 25.09</small>
+<header class="topbar">
+<a class="brand" href="#accueil">PR—001</a>
+<div class="topnote">POUPÉE RUSSE / DIGITAL ARCHIVE</div>
+</header>
+<nav aria-label="Navigation principale">
+<a href="#fashion">01 / Fashion</a>
+<a href="#avant-garde">02 / Avant-garde</a>
+<a href="#underground">03 / Underground</a>
+<a href="#femininity">04 / Femininity</a>
+<a href="#love">05 / Love</a>
+</nav>
+<main>
+<section class="hero" id="accueil">
+<p class="eyebrow">PR—001 / Archive personnelle</p>
 <h1>POUPÉE<br><span>RUSSE</span></h1>
-<p>A STUDY IN LAYERS</p>
-<small>SCROLL TO ENTER ↓</small>
+<div class="index">01—05&nbsp;&nbsp; / &nbsp;&nbsp;Entrer dans l'archive ↓</div>
+<div class="mark" aria-hidden="true">PR</div>
 </section>
-<section>
-<small>01 — 05 / GARMENTS · IMAGE · FORM</small>
-<h2>FASHION<span>.</span></h2>
-<p>Le vêtement comme architecture. Une silhouette, une coupe, une attitude : des formes qui racontent plus qu'une époque.</p>
-<div class="card">REFERENCE FILE Nº 001<br><br>FORM / STRUCTURE</div>
+<section id="fashion">
+<p class="eyebrow">01 — 05 / Fashion</p>
+<div class="section-head"><h2>FASHION<span>.</span></h2><span class="section-number">01</span></div>
+<div class="archive-slot"><span class="slot-label">Sélection mode / photographie / archives</span><span class="slot-state">Sélection documentaire à compléter</span></div>
 </section>
-<section class="red">
-<small>02 — 05 / RUSSIA · CONSTRUCTION</small>
-<h2>AVANT-<br>GARDE.</h2>
-<p>L'art qui sort du cadre. Géométrie, mouvement, typographie et expérimentation.</p>
-<div class="card">ARTIST FILE / 1923—24<br><br>LIUBOV POPOVA<br><br><a href="https://www.metmuseum.org/art/collection/search/753996">CONSULTER LA NOTICE DU MET ↗</a></div>
+<section class="red" id="avant-garde">
+<p class="eyebrow">02 — 05 / Avant-garde</p>
+<div class="section-head"><h2>AVANT-<br>GARDE<span>.</span></h2><span class="section-number">02</span></div>
+<div class="archive-slot"><span class="slot-label">Lioubov Popova / Constructivisme</span><span class="slot-state">Référence identifiée</span></div>
+<a class="source" href="https://www.metmuseum.org/art/collection/search/753996" target="_blank" rel="noopener noreferrer">The Metropolitan Museum of Art — consulter la notice ↗</a>
 </section>
-<section>
-<small>03 — 05 / NOISE · SUBCULTURE</small>
-<h2>UNDER<br>GROUND<span>.</span></h2>
-<p>Les marges, les scènes indépendantes, les images qui échappent aux codes propres.</p>
-<div class="card">SOUND REFERENCE<br><br>Alex G — Clouds<br><br><a href="https://sandy.bandcamp.com/track/clouds">ÉCOUTER ↗</a></div>
+<section id="underground">
+<p class="eyebrow">03 — 05 / Underground</p>
+<div class="section-head"><h2>UNDER<br>GROUND<span>.</span></h2><span class="section-number">03</span></div>
+<div class="archive-slot"><span class="slot-label">Scènes indépendantes / son / culture visuelle</span><span class="slot-state">Référence identifiée : Alex G — Clouds</span></div>
+<a class="source" href="https://sandy.bandcamp.com/track/clouds" target="_blank" rel="noopener noreferrer">Alex G — Bandcamp / écouter ↗</a>
 </section>
-<section>
-<small>04 — 05 / IDENTITY · IMAGE · GESTURE</small>
-<h2>FEMININITY<span>.</span></h2>
-<p>La féminité comme territoire multiple : force, étrangeté, douceur, présence et contradiction.</p>
-<div class="card">NOT ONE THING.<br><br>A THOUSAND WAYS TO BE.</div>
+<section id="femininity">
+<p class="eyebrow">04 — 05 / Femininity</p>
+<div class="section-head"><h2>FEMININITY<span>.</span></h2><span class="section-number">04</span></div>
+<div class="archive-slot"><span class="slot-label">Portraits / artistes / représentations</span><span class="slot-state">Sélection documentaire à compléter</span></div>
 </section>
-<section>
-<small>05 — 05 / THE LAST LAYER</small>
-<h2>LOVE<span>.</span></h2>
-<div class="card"><small>25 SEPTEMBER</small><h2>FOR ANGÈL.</h2><p>Une archive faite de choses qui m’ont fait penser à toi.</p></div>
+<section class="love" id="love">
+<p class="eyebrow">05 — 05 / Love</p>
+<div class="section-head"><h2>LOVE<span>.</span></h2><span class="section-number">05</span></div>
+<div class="dedication"><strong>ANGÈL.</strong><div class="slot-label" style="margin-top:18px">Archive dédiée / sélection à construire</div></div>
 </section>
-<footer>POUPÉE RUSSE / PR—001</footer>
+</main>
+<footer><span>POUPÉE RUSSE / PR—001</span><span>FIN DE L'ARCHIVE</span></footer>
 </body>
 </html>
