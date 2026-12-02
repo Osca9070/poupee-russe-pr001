@@ -363,6 +363,45 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
 .fem-ending p{max-width:290px;font:italic 18px/1.2 Georgia,serif;letter-spacing:0;text-transform:none;margin:0}
 @media(max-width:700px){.fem-opening{margin:6vh 0 0;font-size:19px}.fem-statement{margin:6vh 0;padding:24px 18px}.fem-statement h3{font-size:clamp(32px,9vw,54px);margin:6vh 0}.fem-figures{grid-template-columns:1fr;gap:30px;margin:6vh 0}.fem-figure:nth-child(2),.fem-figure:nth-child(3){margin-top:0;transform:none}.fem-photo{height:340px}.fem-figure-copy{padding:17px 18px 20px}.fem-figure h3{font-size:48px}.fem-ending{display:block}.fem-ending p{margin:18px 0;font-size:17px}}
 
+
+/* 005 — LOVE / MELANCHOLY: charcoal, burgundy, aged paper, metal and slate */
+.love-melancholy{background:#171719;color:#d0c2a8;min-height:110svh;padding-bottom:7vh}
+.love-melancholy .kicker{color:#77777b}
+.love-melancholy h2{color:#641e2b}
+.love-melancholy .num{color:#77777b}
+.love-layout{display:grid;grid-template-columns:.78fr 1.22fr;gap:5vw;align-items:center;margin-top:8vh}
+.love-letter{position:relative;background:#d0c2a8;color:#171719;padding:clamp(22px,3vw,42px);max-width:430px;transform:rotate(-2deg);box-shadow:12px 14px 0 rgba(0,0,0,.32)}
+.love-overline,.love-signature{display:block;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:#77777b}
+.love-letter h3{font:italic  clamp(38px,6vw,74px)/.95 Georgia,serif;letter-spacing:-.06em;margin:42px 0 24px;color:#641e2b}
+.love-letter h3 span{color:#394451}
+.love-letter p{font:clamp(14px,1.3vw,17px)/1.55 Georgia,serif;margin:0 0 15px;max-width:330px}
+.love-signature{border-top:1px solid rgba(23,23,25,.28);padding-top:12px;margin-top:28px;color:#394451}
+.love-archive{position:relative;min-height:590px}
+.love-photo{position:absolute;margin:0;overflow:hidden;background:#171719;border:8px solid #d0c2a8;box-shadow:13px 15px 0 rgba(0,0,0,.35)}
+.love-photo img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(100%) sepia(18%) contrast(1.08)}
+.love-photo-main{left:2%;top:3%;width:48%;height:78%;transform:rotate(-5deg);z-index:2}
+.love-photo-secondary{right:4%;top:14%;width:45%;height:65%;transform:rotate(4deg);z-index:3}
+.love-photo-secondary img{object-position:center center}
+.love-photo-tag{position:absolute;z-index:2;top:9px;left:9px;padding:6px 8px;background:#641e2b;color:#d0c2a8;font-size:8px;letter-spacing:.15em}
+.love-photo figcaption{position:absolute;bottom:0;left:0;right:0;padding:30px 10px 10px;background:linear-gradient(transparent,rgba(23,23,25,.94));color:#d0c2a8;font-size:8px;line-height:1.45;letter-spacing:.08em;text-transform:uppercase}
+.love-photo figcaption strong{color:#fff}
+.love-archive-note{position:absolute;right:0;bottom:0;z-index:4;width:43%;padding:16px 18px;background:#394451;color:#d0c2a8;text-decoration:none;transform:rotate(-3deg);box-shadow:8px 10px 0 rgba(0,0,0,.3)}
+.love-archive-note span,.love-archive-note small,.love-archive-note em{display:block;font-size:8px;letter-spacing:.13em;line-height:1.5;text-transform:uppercase}
+.love-archive-note strong{display:block;font:italic 23px/1 Georgia,serif;margin:17px 0 9px}
+.love-archive-note em{font-style:normal;color:#d0c2a8;margin-top:15px;text-decoration:underline;text-underline-offset:3px}
+.love-endline{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid rgba(119,119,123,.45);padding-top:14px;margin-top:5vh;color:#77777b;font-size:8px;letter-spacing:.17em}
+@media(max-width:700px){
+ .love-layout{grid-template-columns:1fr;gap:5vh;margin-top:6vh}
+ .love-letter{margin-left:4vw;max-width:88%;padding:22px;transform:rotate(-1.5deg)}
+ .love-letter h3{margin:28px 0 18px}
+ .love-archive{min-height:470px;margin-top:1vh}
+ .love-photo-main{left:1%;top:5%;width:53%;height:70%}
+ .love-photo-secondary{right:1%;top:15%;width:49%;height:58%}
+ .love-archive-note{right:0;bottom:0;width:54%;padding:12px}
+ .love-archive-note strong{font-size:19px;margin:12px 0 7px}
+ .love-endline{font-size:7px;margin-top:4vh}
+}
+
 </style>
 </head>
 <body>
@@ -594,16 +633,42 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
   <span>— FEMININITY / PERSONAL ARCHIVE</span>
 </div>
 </section>
-<section class="love" id="love">
-<p class="kicker">05 / dernière pièce · archive personnelle</p>
+<section class="love love-melancholy" id="love">
+<p class="kicker">05 / dernière pièce · pour Angel</p>
 <div class="heading"><h2>LOVE<span>.</span></h2><span class="num">05—05</span></div>
-<div class="love-dedication"><strong>ANGÈL.</strong><p>Cette dernière partie rassemble les images qui font écho à son univers.<br>La dédicace personnelle reste à écrire par Oscar.</p><figure class="image-slot love-slot"><span>IMAGE 008</span><small>Image finale à sélectionner et créditer</small></figure></div>
-<div class="photo-scatter" style="min-height:430px;margin-top:7vh">
-<figure class="p1"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Punk_girl.jpg" alt="Portrait punk féminin"><figcaption>Portrait / alternative</figcaption></figure>
-<figure class="p2"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Highgate_Cemetery_Angel_Statue.png" alt="Sculpture d'ange à Highgate"><figcaption>Highgate / 2016</figcaption></figure>
-<figure class="p3"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Albi-cathedral-choir-screen-gothic-sculpture.jpg" alt="Détail de cathédrale gothique"><figcaption>Stone / gothic detail</figcaption></figure>
+
+<div class="love-layout">
+  <div class="love-letter">
+    <span class="love-overline">A SMALL DEDICATION / PR—001</span>
+    <h3>À ANGEL<span>.</span></h3>
+    <p>Pour cette dernière partie, j'ai voulu réunir des images autour d'un univers qui me fait penser à toi. Une ambiance douce, un peu mélancolique, entre amour et nostalgie.</p>
+    <p>C'est une petite partie de ce projet que j'ai voulu te consacrer.</p>
+    <span class="love-signature">FIN / DÉBUT — PR—001</span>
+  </div>
+
+  <div class="love-archive" aria-label="Photographies anciennes autour de l'amour et de la mélancolie">
+    <figure class="love-photo love-photo-main">
+      <span class="love-photo-tag">01 / 1880s · TINTYPE</span>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/17/-Two_Young_Men%2C_One_Embracing_the_Other-_MET_DP700402.jpg" alt="Deux jeunes hommes, l'un enlacant l'autre, photographie au ferrotype anonyme, années 1880">
+      <figcaption><strong>[TWO YOUNG MEN, ONE EMBRACING THE OTHER]</strong><br>Photographe inconnu · années 1880 · The Metropolitan Museum of Art · CC0</figcaption>
+    </figure>
+
+    <figure class="love-photo love-photo-secondary">
+      <span class="love-photo-tag">02 / 1880–1890 · PARIS</span>
+      <img src="https://www.parismuseescollections.paris.fr/sites/default/files/styles/pm_diaporama/public/atoms/images/CAR/lpdp_58620-9.jpg?itok=UzUBoEuf" alt="Portrait photographique ancien d'un homme et d'une femme en costumes, dans un intérieur chargé de tableaux, album de la famille Cain">
+      <figcaption><strong>PORTRAIT D'UN COUPLE</strong><br>Photographe anonyme · 1880–1890 · Musée Carnavalet · CC0 Paris Musées</figcaption>
+    </figure>
+
+    <a class="love-archive-note" href="https://collections.musee-mccord-stewart.ca/en/objects/418672/portrait-dun-couple-non-identifie-lachine-quebec-190119" target="_blank" rel="noopener noreferrer">
+      <span>03 / 1901–1920 · LACHINE</span>
+      <strong>ALFRED CHARBONNEAU</strong>
+      <small>Portrait d'un couple non identifié · McCord Museum · Domaine public</small>
+      <em>CONSULTER L'ARCHIVE ↗</em>
+    </a>
+  </div>
 </div>
-<div class="orbit">PR—001<br>FIN / DÉBUT</div>
+
+<div class="love-endline"><span>LOVE / MELANCHOLY</span><span>IMAGES · SOUVENIRS · ANGEL</span><span>PR—001 / 05</span></div>
 </section>
 </main>
 <section class="credits" id="credits"><h3>IMAGE SOURCES / CRÉDITS</h3><ul>
@@ -620,6 +685,9 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
 <li>Seth Whales, <i>Vivienne Westwood Shop with Orb logo</i>, Cardiff, 2014 — CC BY-SA 3.0.</li>
 <li><i>Bordures décoratives</i>, fragments de vitraux gothiques, XIIIe–XIVe siècles — domaine public.</li>
 <li>Tapio, <i>Tiling Chain Texture</i>, 2012 — CC0.</li>
+<li>Unknown photographer, <i>[Two Young Men, One Embracing the Other]</i>, 1880s — The Metropolitan Museum of Art, 2015.400.161 — CC0.</li>
+<li>Photographe anonyme, <i>Portrait d’un couple</i>, 1880–1890 — Musée Carnavalet / Paris Musées, PH40088-046 — CC0.</li>
+<li>Alfred Charbonneau, <i>Portrait of an unidentified couple, Lachine, Quebec</i>, 1901–1920 — McCord Museum, M2017.46.2.1144 — domaine public (référence liée dans la page).</li>
 </ul><p style="font-size:9px;line-height:1.6">Les liens des crédits ouvrent les fiches de source et les licences. Images intégrées depuis Wikimedia Commons ; les fichiers originaux restent hébergés par leurs dépôts.</p>
 <a href="https://www.londonmuseum.org.uk/collections/v/object-800616/punks-at-a-festival/">Henry Grant / London Museum</a> ·
 <a href="https://commons.wikimedia.org/wiki/File:Punk_girl.jpg">Charlie Llewellin</a> ·
