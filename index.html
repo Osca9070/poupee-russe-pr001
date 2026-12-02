@@ -6,105 +6,133 @@
 <meta name="theme-color" content="#171717">
 <title>POUPÉE RUSSE — PR—001</title>
 <style>
-:root{--ink:#171717;--paper:#e9e5dc;--red:#d52c25;--line:rgba(233,229,220,.28)}
+:root{--black:#171715;--paper:#e9e5dc;--red:#d52c25;--acid:#d5df52;--grey:#8b8982;--line:rgba(233,229,220,.25)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--ink);color:var(--paper);font-family:Arial,Helvetica,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:65px}
+body{margin:0;background:var(--black);color:var(--paper);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
 a{color:inherit}
-.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 5vw;background:rgba(23,23,23,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
-.brand,.topnote,.eyebrow,.index,.nav a,footer{font-size:10px;letter-spacing:.18em;text-transform:uppercase}
-.brand{font-weight:700;text-decoration:none;white-space:nowrap}
-.topnote{color:#aaa;text-align:right}
-nav{display:flex;gap:18px;flex-wrap:wrap;padding:13px 5vw;border-bottom:1px solid var(--line)}
-nav a{text-decoration:none;color:#aaa;font-size:9px;letter-spacing:.13em}
-nav a:hover,nav a:focus{color:var(--paper)}
-section{position:relative;min-height:88vh;padding:clamp(70px,12vh,150px) 8vw;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--line);overflow:hidden}
-.hero{min-height:calc(100svh - 100px)}
-.eyebrow{color:var(--red);margin:0 0 24px}
-h1,h2{font-weight:800;text-transform:uppercase;line-height:.78;letter-spacing:-.085em;margin:0}
-h1{font-size:clamp(76px,17vw,230px)}
-h2{font-size:clamp(64px,13vw,170px)}
-h1 span,.red h2 span{color:var(--red)}
-.index{margin-top:42px;color:#999}
-.mark{position:absolute;right:8vw;bottom:9vh;color:var(--red);font-size:clamp(40px,8vw,110px);font-weight:800;letter-spacing:-.08em}
-.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
-.section-number{font-size:12px;letter-spacing:.18em;color:#999}
-.red{background:var(--red);color:var(--ink)}
-.red .eyebrow,.red .section-number{color:rgba(23,23,23,.65)}
-.red h2 span{color:var(--paper)}
-.archive-slot{margin-top:clamp(45px,8vh,90px);max-width:760px;border:1px solid currentColor;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:24px}
-.slot-label{font-size:10px;letter-spacing:.16em;text-transform:uppercase}
-.slot-state{font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.65;text-align:right}
-.source{display:inline-block;margin-top:18px;font-size:11px;letter-spacing:.08em;text-decoration-thickness:1px;text-underline-offset:4px}
-.love{min-height:100svh}
-.love .dedication{margin-top:55px;padding:28px;border:1px solid var(--line);max-width:680px}
-.love .dedication strong{display:block;color:var(--red);font-size:clamp(42px,8vw,92px);letter-spacing:-.07em;line-height:.9}
-footer{padding:26px 8vw;color:#999;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-@media(max-width:640px){
- .topbar{padding:15px 6vw}
- .topnote{font-size:8px;max-width:135px}
- nav{gap:12px;padding:12px 6vw}
- nav a{font-size:8px}
- section{padding:90px 7vw;min-height:78svh}
- h1{font-size:clamp(70px,19vw,125px);letter-spacing:-.09em}
- h2{font-size:clamp(58px,15vw,100px)}
- .mark{right:7vw;bottom:6vh}
- .archive-slot{padding:18px;align-items:flex-start;flex-direction:column;gap:12px}
- .slot-state{text-align:left}
- footer{padding:22px 7vw}
+::selection{background:var(--red);color:var(--paper)}
+.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:13px 4vw;background:rgba(23,23,21,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(12px);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.top a{text-decoration:none}.top strong{color:var(--red)}
+nav{display:flex;gap:clamp(10px,2.4vw,32px);flex-wrap:wrap;padding:12px 4vw;border-bottom:1px solid var(--line);font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+nav a{text-decoration:none;color:#aaa}nav a:hover{color:var(--red)}
+.hero{min-height:91svh;position:relative;padding:8vh 6vw 7vh;overflow:hidden;border-bottom:1px solid var(--line);isolation:isolate}
+.hero:before{content:"";position:absolute;width:52vw;height:52vw;max-width:680px;max-height:680px;border:1px solid rgba(233,229,220,.23);border-radius:50%;right:-12vw;top:9vh;z-index:-1}
+.hero:after{content:"";position:absolute;width:32vw;height:32vw;max-width:400px;max-height:400px;background:var(--red);clip-path:polygon(50% 0,100% 100%,0 78%);right:13vw;top:22vh;transform:rotate(13deg);z-index:-2}
+.micro{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
+.hero h1{font-size:clamp(78px,17vw,230px);line-height:.72;letter-spacing:-.105em;text-transform:uppercase;margin:12vh 0 0;font-weight:900;position:relative;z-index:2}
+.hero h1 span{display:block;color:var(--red);margin-left:12vw}
+.hero-note{position:absolute;right:8vw;bottom:12vh;max-width:190px;font-size:11px;line-height:1.5;transform:rotate(4deg);border:1px solid var(--paper);padding:12px;background:var(--black)}
+.hero-index{position:absolute;left:6vw;bottom:5vh;font-size:10px;letter-spacing:.18em;color:var(--grey)}
+.stamp{position:absolute;right:8vw;top:10vh;border:2px solid var(--red);color:var(--red);width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:900;transform:rotate(17deg)}
+.ticker{overflow:hidden;white-space:nowrap;background:var(--red);color:var(--black);font-weight:900;font-size:12px;letter-spacing:.18em;padding:11px 0;text-transform:uppercase}
+.ticker span{display:inline-block;padding-left:4vw}
+section{position:relative;min-height:92svh;padding:clamp(70px,10vh,130px) 7vw;border-bottom:1px solid var(--line);overflow:hidden}
+.kicker{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 25px}
+.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+h2{font-size:clamp(58px,12.5vw,165px);line-height:.78;letter-spacing:-.09em;text-transform:uppercase;margin:0;font-weight:900}
+.num{font-size:11px;letter-spacing:.18em;color:var(--grey);padding-top:8px}
+.note{font-size:11px;line-height:1.5;max-width:210px;color:#b8b5ad}
+.fashion-layout{display:grid;grid-template-columns:1.1fr .8fr 1fr;gap:2vw;align-items:center;margin-top:8vh}
+.paper{background:var(--paper);color:var(--black);padding:16px;min-height:250px;position:relative;box-shadow:8px 10px 0 rgba(0,0,0,.3)}
+.paper:nth-child(1){transform:rotate(-4deg);margin-top:20px}
+.paper:nth-child(2){transform:rotate(3deg);min-height:320px;background:var(--red);color:var(--paper);margin-top:-35px}
+.paper:nth-child(3){transform:rotate(-2deg);margin-top:48px}
+.paper b{font-size:clamp(25px,4vw,56px);line-height:.85;letter-spacing:-.08em;display:block;text-transform:uppercase}
+.paper small{display:block;margin-top:20px;font-size:9px;letter-spacing:.13em;text-transform:uppercase}
+.paper .cross{position:absolute;right:15px;bottom:15px;font-size:40px}
+.source{display:inline-block;margin-top:24px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;text-underline-offset:4px}
+.redfield{background:var(--red);color:var(--black)}
+.redfield .kicker{color:rgba(23,23,21,.7)}
+.redfield .num{color:rgba(23,23,21,.65)}
+.avant-grid{margin-top:8vh;display:grid;grid-template-columns:1fr 1.5fr;gap:4vw;align-items:center}
+.slash{font-size:clamp(90px,18vw,240px);line-height:.7;font-weight:900;letter-spacing:-.12em;transform:rotate(-11deg)}
+.type-fragment{border-top:1px solid var(--black);border-bottom:1px solid var(--black);padding:20px 0;font-size:clamp(18px,3vw,34px);font-weight:800;line-height:1.05;text-transform:uppercase}
+.type-fragment span{font-family:Georgia,serif;font-style:italic;font-weight:400}
+.underground{background:#c9c7bd;color:#171715}
+.underground .kicker,.underground .num{color:#55534d}
+.underground h2{font-size:clamp(65px,14vw,180px)}
+.underground .noise{position:absolute;right:7vw;top:34%;font-size:clamp(48px,10vw,130px);font-weight:900;color:var(--red);transform:rotate(90deg);letter-spacing:-.1em}
+.underground .scribble{font-family:Georgia,serif;font-style:italic;font-size:clamp(20px,4vw,42px);max-width:350px;transform:rotate(-5deg);margin:9vh 0 0 13vw}
+.underground .source{color:#171715}
+.fem-layout{margin-top:7vh;display:grid;grid-template-columns:1.3fr .7fr;gap:5vw;align-items:center}
+.fem-big{font-size:clamp(100px,22vw,280px);font-weight:900;letter-spacing:-.13em;line-height:.7;color:var(--red);writing-mode:vertical-rl;transform:rotate(180deg)}
+.fem-copy{max-width:440px;font-family:Georgia,serif;font-size:clamp(20px,3vw,36px);line-height:1.1}
+.fem-copy small{display:block;font:10px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;margin-top:35px;color:var(--grey)}
+.love{min-height:105svh;background:var(--black)}
+.love h2{font-size:clamp(100px,24vw,310px);color:var(--red)}
+.love-dedication{margin:8vh 0 0 17vw;border-left:3px solid var(--red);padding:8px 0 8px 22px;max-width:430px}
+.love-dedication strong{font-size:clamp(32px,7vw,80px);letter-spacing:-.08em;line-height:.85}
+.love-dedication p{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);line-height:1.6}
+.orbit{position:absolute;right:8vw;bottom:10vh;width:150px;height:150px;border:1px dashed var(--grey);border-radius:50%;display:grid;place-items:center;color:var(--red);font-size:10px;letter-spacing:.18em;transform:rotate(-22deg)}
+footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:var(--grey)}
+@media(max-width:700px){
+ .top{padding:12px 5vw}.hero{min-height:84svh;padding:7vh 6vw}
+ .hero h1{font-size:clamp(72px,20vw,130px);margin-top:16vh}
+ .hero:before{width:85vw;height:85vw;right:-30vw;top:20vh}.hero:after{width:55vw;height:55vw;right:5vw;top:30vh}
+ .hero-note{right:7vw;bottom:13vh;max-width:145px;font-size:10px}
+ .stamp{width:60px;height:60px;right:9vw;top:8vh}
+ section{padding:80px 6vw;min-height:85svh}
+ .fashion-layout{grid-template-columns:1fr 1fr;gap:15px;margin-top:7vh}
+ .paper{min-height:185px;padding:12px}.paper:nth-child(2){min-height:220px;margin-top:0}.paper:nth-child(3){grid-column:1/3;min-height:140px;margin:0 8vw}
+ .avant-grid{grid-template-columns:.7fr 1.3fr;gap:15px}.slash{font-size:25vw}
+ .underground .noise{right:0;top:48%}.underground .scribble{margin:10vh 0 0 4vw;max-width:250px}
+ .fem-layout{grid-template-columns:.6fr 1.4fr;gap:18px}.fem-big{font-size:36vw}
+ .love h2{font-size:27vw}.love-dedication{margin-left:8vw}.orbit{width:100px;height:100px;right:8vw;bottom:8vh}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="topbar">
-<a class="brand" href="#accueil">PR—001</a>
-<div class="topnote">POUPÉE RUSSE / DIGITAL ARCHIVE</div>
-</header>
+<header class="top"><a href="#accueil"><strong>PR—001</strong> / Poupée russe</a><span>Archive vivante · édition 01</span></header>
 <nav aria-label="Navigation principale">
-<a href="#fashion">01 / Fashion</a>
-<a href="#avant-garde">02 / Avant-garde</a>
-<a href="#underground">03 / Underground</a>
-<a href="#femininity">04 / Femininity</a>
-<a href="#love">05 / Love</a>
+<a href="#fashion">01 Fashion</a><a href="#avant-garde">02 Avant-garde</a><a href="#underground">03 Underground</a><a href="#femininity">04 Femininity</a><a href="#love">05 Love</a>
 </nav>
 <main>
 <section class="hero" id="accueil">
-<p class="eyebrow">PR—001 / Archive personnelle</p>
-<h1>POUPÉE<br><span>RUSSE</span></h1>
-<div class="index">01—05&nbsp;&nbsp; / &nbsp;&nbsp;Entrer dans l'archive ↓</div>
-<div class="mark" aria-hidden="true">PR</div>
+<p class="micro">Dossier 001 / objets trouvés / fragments choisis</p>
+<div class="stamp">PR<br>—001</div>
+<h1>POUPÉE<span>RUSSE</span></h1>
+<div class="hero-note">Pas un moodboard.<br>Une archive qui déborde de son cadre.</div>
+<div class="hero-index">SCROLL / DESCENDRE / SE PERDRE UN PEU ↓</div>
 </section>
+<div class="ticker"><span>FASHION — FORM — NOISE — IMAGE — LOVE — CONSTRUCT / DECONSTRUCT —&nbsp;</span><span>FASHION — FORM — NOISE — IMAGE — LOVE — CONSTRUCT / DECONSTRUCT —&nbsp;</span></div>
 <section id="fashion">
-<p class="eyebrow">01 — 05 / Fashion</p>
-<div class="section-head"><h2>FASHION<span>.</span></h2><span class="section-number">01</span></div>
-<div class="archive-slot"><span class="slot-label">Photographie de mode / archives</span><span class="slot-state">Pistes documentaires repérées</span></div>
-<a class="source" href="https://www.vam.ac.uk/info/collection-selection-boxes-fashion-photography-1910-present" target="_blank" rel="noopener noreferrer">V&A — sélection de photographies de mode, 1910 à aujourd’hui ↗</a>
+<p class="kicker">01 / silhouettes · textile · attitude</p>
+<div class="heading"><h2>FASHION<span style="color:var(--red)">.</span></h2><span class="num">01—05</span></div>
+<div class="fashion-layout">
+<div class="paper"><b>FORM<br>FOLLOWS<br>NO ONE</b><small>Étude de silhouette / coupe / volume</small><span class="cross">✳</span></div>
+<div class="paper"><b>NOT<br>MADE<br>TO FIT</b><small>Photographie de mode / archive à sélectionner</small><span class="cross">↗</span></div>
+<div class="paper"><b>BODY<br>AS<br>OBJECT?</b><small>Vêtement · corps · espace</small><span class="cross">×</span></div>
+</div>
+<a class="source" href="https://www.vam.ac.uk/info/collection-selection-boxes-fashion-photography-1910-present" target="_blank" rel="noopener noreferrer">V&A / Fashion photography archive ↗</a>
 </section>
-<section class="red" id="avant-garde">
-<p class="eyebrow">02 — 05 / Avant-garde</p>
-<div class="section-head"><h2>AVANT-<br>GARDE<span>.</span></h2><span class="section-number">02</span></div>
-<div class="archive-slot"><span class="slot-label">Lioubov Popova / Constructivisme</span><span class="slot-state">Référence identifiée</span></div>
-<a class="source" href="https://www.moma.org/artists/4694-liubov-popova" target="_blank" rel="noopener noreferrer">MoMA — archive de Lioubov Popova et œuvres ↗</a>
+<section class="redfield" id="avant-garde">
+<p class="kicker">02 / géométrie · propagande visuelle · rupture</p>
+<div class="heading"><h2>AVANT-<br>GARDE<span style="color:var(--paper)">!</span></h2><span class="num">02—05</span></div>
+<div class="avant-grid"><div class="slash">Ж<br>Р<br>!</div><div class="type-fragment">L'image n'est pas sage.<br><span>La page n'est pas un cadre.</span><br>CONSTRUIRE / DÉCOUPER / RECOMMENCER</div></div>
+<a class="source" href="https://www.moma.org/artists/4975-aleksandr-rodchenko" target="_blank" rel="noopener noreferrer">MoMA / Aleksandr Rodchenko ↗</a>
+<a class="source" href="https://olk.pushkinmuseum.art/collection/rodchenko_stepanova/index.php?lang=en" target="_blank" rel="noopener noreferrer">Pushkin Museum / Rodchenko & Stepanova archive ↗</a>
 </section>
-<section id="underground">
-<p class="eyebrow">03 — 05 / Underground</p>
-<div class="section-head"><h2>UNDER<br>GROUND<span>.</span></h2><span class="section-number">03</span></div>
-<div class="archive-slot"><span class="slot-label">Scènes indépendantes / son / culture visuelle</span><span class="slot-state">Référence identifiée : Alex G — Clouds</span></div>
-<a class="source" href="https://sandy.bandcamp.com/track/clouds" target="_blank" rel="noopener noreferrer">Alex G — Bandcamp / écouter ↗</a>
+<section class="underground" id="underground">
+<p class="kicker">03 / indépendant · brut · fréquence parasite</p>
+<div class="heading"><h2>UNDER<br>GROUND</h2><span class="num">03—05</span></div>
+<div class="noise">NO<br>ISE</div>
+<div class="scribble">« garder les bords, les accidents, les choses qui dépassent »</div>
+<a class="source" href="https://sandy.bandcamp.com/track/clouds" target="_blank" rel="noopener noreferrer">Alex G / Bandcamp — Clouds ↗</a>
 </section>
 <section id="femininity">
-<p class="eyebrow">04 — 05 / Femininity</p>
-<div class="section-head"><h2>FEMININITY<span>.</span></h2><span class="section-number">04</span></div>
-<div class="archive-slot"><span class="slot-label">Photographes / portraits / représentations</span><span class="slot-state">Pistes documentaires repérées</span></div>
-<a class="source" href="https://www.vam.ac.uk/info/collection-selection-boxes-women-in-photography" target="_blank" rel="noopener noreferrer">V&A — Women in Photography ↗</a>
+<p class="kicker">04 / présence · identité · contradiction</p>
+<div class="heading"><h2>FEMININITY<span style="color:var(--red)">?</span></h2><span class="num">04—05</span></div>
+<div class="fem-layout"><div class="fem-big">♀</div><div class="fem-copy">Pas une seule façon d'être féminine. Pas une seule image, pas une seule attitude, pas une seule définition.<small>Portraits / photographes / représentations à documenter</small><a class="source" href="https://www.vam.ac.uk/info/collection-selection-boxes-women-in-photography" target="_blank" rel="noopener noreferrer">V&A / Women in Photography ↗</a></div></div>
 </section>
 <section class="love" id="love">
-<p class="eyebrow">05 — 05 / Love</p>
-<div class="section-head"><h2>LOVE<span>.</span></h2><span class="section-number">05</span></div>
-<div class="dedication"><strong>ANGÈL.</strong><div class="slot-label" style="margin-top:18px">Archive dédiée / sélection à construire</div></div>
+<p class="kicker">05 / dernière pièce · archive personnelle</p>
+<div class="heading"><h2>LOVE<span>.</span></h2><span class="num">05—05</span></div>
+<div class="love-dedication"><strong>ANGÈL.</strong><p>Une section à part.<br>Photographies et œuvres réelles, choisies et créditées.<br>À composer ensemble.</p></div>
+<div class="orbit">PR—001<br>FIN / DÉBUT</div>
 </section>
 </main>
-<footer><span>POUPÉE RUSSE / PR—001</span><span>FIN DE L'ARCHIVE</span></footer>
+<footer><span>POUPÉE RUSSE / PR—001</span><span>Une archive en construction — pas encore publiée</span></footer>
 </body>
 </html>
