@@ -270,6 +270,63 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
  .avant-tag{font-size:7px;left:6px;top:6px;padding:5px}
 }
 
+
+/* 003 — UNDERGROUND / moodboard PR—001 */
+#underground.underground{background:#171817;color:#e8e2d8;padding:clamp(62px,9vh,112px) 6vw 85px;min-height:100svh}
+#underground .kicker{color:#9a7778}
+#underground .heading{align-items:flex-end}
+#underground h2{font-size:clamp(66px,15vw,190px);line-height:.72;letter-spacing:-.105em;color:#e8e2d8}
+#underground h2 span{color:#762f3d}
+#underground .num{color:#8f969b}
+.ug-topline{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:28px 0 0;padding:12px 0;border-top:1px solid #565b5c;border-bottom:1px solid #565b5c;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#aab0b1}
+.ug-slogan{font-size:clamp(13px,2vw,20px);font-weight:900;letter-spacing:.17em;margin:28px 0 0;color:#a9b5c0}
+.ug-board{position:relative;display:grid;grid-template-columns:1.05fr .92fr 1.03fr;grid-template-rows:230px 250px 170px;gap:18px;margin:6vh 0 0;isolation:isolate}
+.ug-piece{position:relative;min-width:0;overflow:hidden;background:#222523;border:1px solid #596064;box-shadow:9px 11px 0 rgba(0,0,0,.25)}
+.ug-piece img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.58) contrast(1.06)}
+.ug-piece figcaption{position:absolute;left:0;right:0;bottom:0;padding:35px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.9));font-size:9px;line-height:1.45;letter-spacing:.08em;text-transform:uppercase;color:#f0ece4}
+.ug-piece figcaption strong{display:block;font-size:11px;letter-spacing:.13em;margin-bottom:4px}
+.ug-piece a{color:inherit;text-underline-offset:3px}
+.ug-redon{grid-column:1;grid-row:1 / 3;transform:rotate(-2deg);z-index:2}
+.ug-redon img{object-position:center}
+.ug-quote{grid-column:2 / 4;grid-row:1;background:#d8d1c5;color:#1b1b19;padding:clamp(18px,3vw,34px);display:flex;flex-direction:column;justify-content:space-between;transform:rotate(1deg);z-index:3}
+.ug-quote .quote-mark{font:clamp(35px,6vw,76px) Georgia,serif;color:#762f3d;line-height:.6}
+.ug-quote p{font:clamp(17px,2.4vw,27px)/1.2 Georgia,serif;max-width:570px;margin:12px 0}
+.ug-quote small{font-size:8px;letter-spacing:.18em;text-transform:uppercase}
+.ug-safonkin{grid-column:2;grid-row:2;background:#242522;transform:rotate(-1deg);padding:19px;display:flex;flex-direction:column;justify-content:space-between}
+.ug-bilibin{grid-column:3;grid-row:2 / 4;transform:rotate(2deg);z-index:2}
+.ug-safonkin .ug-number,.ug-bilibin .ug-number,.ug-chagall .ug-number{font-size:9px;letter-spacing:.16em;color:#a9b5c0}
+.ug-safonkin h3,.ug-chagall h3{font-size:clamp(25px,4vw,45px);line-height:.9;letter-spacing:-.07em;margin:15px 0;text-transform:uppercase}
+.ug-safonkin p,.ug-chagall p{font:14px/1.35 Georgia,serif;color:#c9c7bd;margin:0 0 15px}
+.ug-safonkin a,.ug-chagall a{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#e7d9c8;text-underline-offset:4px}
+.ug-chagall{grid-column:1 / 3;grid-row:3;background:#252b30;transform:rotate(1deg);padding:20px 24px;display:flex;flex-direction:column;justify-content:space-between}
+.ug-bilibin img{object-position:center 40%}
+.ug-tags{display:flex;flex-wrap:wrap;gap:9px;margin:45px 0 0;max-width:850px}
+.ug-tags span{font-size:9px;letter-spacing:.13em;text-transform:uppercase;padding:8px 10px;border:1px solid #666d70;color:#c8c6c0;transform:rotate(var(--r,0deg))}
+.ug-tags span:nth-child(3n){--r:-2deg;color:#c18c91}
+.ug-tags span:nth-child(3n+1){--r:1deg}
+.ug-lower{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:7vh 0 0;padding-top:22px;border-top:1px solid #565b5c}
+.ug-nana{display:flex;flex-direction:column;justify-content:center;min-height:145px;border-left:3px solid #762f3d;padding:12px 22px}
+.ug-nana small{font-size:8px;letter-spacing:.18em;color:#9da6ab}
+.ug-nana strong{font-size:clamp(30px,5vw,58px);letter-spacing:-.07em;line-height:.9;margin-top:12px}
+.ug-credits{font-size:9px;line-height:1.8;color:#aeb2b0}
+.ug-credits strong{display:block;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#e8e2d8;margin-bottom:7px}
+.ug-credits a{color:#d7c8b9;text-underline-offset:3px}
+.ug-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:48px;padding-top:12px;border-top:1px solid #565b5c;color:#8f969b;font-size:8px;letter-spacing:.17em;text-transform:uppercase}
+@media(max-width:700px){
+ #underground.underground{padding:72px 5vw}
+ #underground h2{font-size:clamp(62px,18vw,112px)}
+ .ug-board{grid-template-columns:1fr 1fr;grid-template-rows:260px 220px 210px 180px;gap:12px;margin-top:5vh}
+ .ug-redon{grid-column:1;grid-row:1 / 3}
+ .ug-quote{grid-column:2;grid-row:1;padding:15px}
+ .ug-quote p{font-size:17px}
+ .ug-safonkin{grid-column:2;grid-row:2;padding:14px}
+ .ug-bilibin{grid-column:1 / 3;grid-row:3}
+ .ug-chagall{grid-column:1 / 3;grid-row:4;padding:16px}
+ .ug-lower{grid-template-columns:1fr;gap:18px}
+ .ug-tags{gap:7px;margin-top:32px}
+ .ug-tags span{font-size:8px}
+}
+
 </style>
 </head>
 <body>
@@ -381,22 +438,57 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
 </div>
 </section>
 <section class="underground" id="underground">
-<p class="kicker">03 / indépendant · brut · fréquence parasite</p>
-<div class="heading"><h2>UNDER<br>GROUND</h2><span class="num">03—05</span></div>
-<div class="noise">NO<br>ISE</div>
-<div class="scribble">SCÈNES INDÉPENDANTES / CULTURE ALTERNATIVE / PHOTOGRAPHIE URBAINE</div>
-<figure class="image-slot underground-slot archive-photo"><span class="tag">006 / CC0</span><img src="https://collections.londonmuseum.net/download/338/348/download_HG3009_05.jpg" alt="Punks au festival Doe wat, Deventer, 1984"><figcaption>Underground scene / Deventer 1984 · Marcel Antonisse / Anefo</figcaption></figure>
-<div class="photo-scatter" style="min-height:400px;margin-top:8vh">
-<figure class="p1"><img src="https://collections.londonmuseum.net/download/338/348/download_HG3009_05.jpg" alt="Photographie punk de 1980 par Henry Grant"><figcaption>London / 1980</figcaption></figure>
-<figure class="p2"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Punk_girl.jpg" alt="Portrait punk par Charlie Llewellin"><figcaption>Portrait / punk</figcaption></figure>
-<figure class="p3"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Moscow,_Arhitektora_Melnikova_Street_April_2025_03.jpg" alt="Bâtiment à Moscou"><figcaption>Concrete / Moscow</figcaption></figure>
+<p class="kicker">03 / fragments d’une personnalité · archive personnelle</p>
+<div class="heading"><h2>UNDER<span>GROUND.</span></h2><span class="num">03—05</span></div>
+<div class="ug-topline"><span>PERSONAL ARCHIVE / PR—001</span><span>IMAGES · MÉMOIRE · CONTRADICTIONS</span></div>
+<p class="ug-slogan">NOT EVERYTHING IS WHAT IT SEEMS.</p>
+
+<div class="ug-board" aria-label="Moodboard Underground — œuvres et références sélectionnées">
+  <figure class="ug-piece ug-redon">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Redon_crying-spider.jpg" alt="Odilon Redon, L’Araignée qui pleure, dessin au fusain de 1881">
+    <figcaption><strong>06 — ODILON REDON</strong><i>L’Araignée qui pleure</i> · 1881<br>Même ce qui paraît monstrueux peut être sensible.<br><a href="https://commons.wikimedia.org/wiki/File:Redon_crying-spider.jpg" target="_blank" rel="noopener noreferrer">Œuvre & source ↗</a></figcaption>
+  </figure>
+
+  <div class="ug-piece ug-quote">
+    <span class="quote-mark">“</span>
+    <p>Entre les choses qui font mal et celles qui rendent heureuse, il existe tout un monde. Un monde étrange, parfois sombre, parfois magnifique. Et c’est peut-être là que se trouve la vraie personnalité.</p>
+    <small>Fragments of a personality.</small>
+  </div>
+
+  <article class="ug-piece ug-safonkin">
+    <span class="ug-number">07 — VIKTOR SAFONKIN / 2022</span>
+    <div><h3>AMNÉSIE</h3><p>Certaines histoires ne disparaissent jamais complètement.</p></div>
+    <a href="https://viktorsafonkin.github.io/fr/" target="_blank" rel="noopener noreferrer">Voir l’œuvre sur le site de l’artiste ↗</a>
+  </article>
+
+  <figure class="ug-piece ug-bilibin">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bilibin._Baba_Yaga.jpg" alt="Ivan Bilibin, illustration de Baba Yaga pour Vassilissa la Belle, vers 1900">
+    <figcaption><strong>08 — IVAN BILIBIN</strong>Baba Yaga · illustration de conte, vers 1900<br>Il y a de la magie dans les choses que les autres trouvent inquiétantes.<br><a href="https://commons.wikimedia.org/wiki/File:Bilibin._Baba_Yaga.jpg" target="_blank" rel="noopener noreferrer">Œuvre & source ↗</a></figcaption>
+  </figure>
+
+  <article class="ug-piece ug-chagall">
+    <span class="ug-number">09 — MARC CHAGALL / 1918</span>
+    <div><h3>AU-DESSUS DE LA VILLE</h3><p>Au milieu du désordre, il existe encore quelqu’un avec qui le monde paraît plus léger.</p></div>
+    <a href="https://www.marcchagall.net/over-the-town.jsp" target="_blank" rel="noopener noreferrer">Voir la référence et l’œuvre ↗</a>
+  </article>
 </div>
-<div class="music-player">
-<p class="player-label">OPTIONAL LISTENING / 001</p>
-<iframe title="Alex G — Clouds : lecteur audio" src="https://www.youtube-nocookie.com/embed/Kv7d053B990?controls=1&autoplay=0&rel=0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-<p class="player-credit">Alex G — Clouds / extrait de <i>TRICK</i> (2012). Lecture uniquement si tu appuies sur Play.</p>
-<a class="player-link" href="https://sandy.bandcamp.com/track/clouds" target="_blank" rel="noopener noreferrer">Ouvrir la piste sur Bandcamp ↗</a>
+
+<div class="ug-tags" aria-label="Mots-clés du moodboard">
+  <span>СТРАННОСТЬ</span><span>MEMORIES</span><span>NO TRUST</span><span>любовь</span><span>AFTER DARK</span><span>DREAMING</span><span>НЕЖНОСТЬ</span><span>OUTSIDER</span><span>MYSTERY</span>
 </div>
+
+<div class="ug-lower">
+  <div class="ug-nana"><small>10 — REFERENCE / FASHION & CULTURE</small><strong>NANA / THE OUTSIDER</strong></div>
+  <div class="ug-credits">
+    <strong>REFERENCE NOTES / SOURCES</strong>
+    06 · Odilon Redon, <i>L’Araignée qui pleure</i>, 1881 — reproduction via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Redon_crying-spider.jpg" target="_blank" rel="noopener noreferrer">Fiche de l’œuvre ↗</a><br>
+    07 · Viktor Safonkin, <i>Amnésie</i>, huile sur toile, 80 × 65 cm, 2022 — site officiel de l’artiste. <a href="https://viktorsafonkin.github.io/fr/" target="_blank" rel="noopener noreferrer">Galerie officielle ↗</a><br>
+    08 · Ivan Bilibin, illustration de Baba Yaga pour <i>Vassilissa la Belle</i>, vers 1900 — Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Bilibin._Baba_Yaga.jpg" target="_blank" rel="noopener noreferrer">Fiche et informations de réutilisation ↗</a><br>
+    09 · Marc Chagall, <i>Au-dessus de la ville</i>, 1918 — reproduction consultable via la référence liée ; image non intégrée à cette page. <a href="https://www.marcchagall.net/over-the-town.jsp" target="_blank" rel="noopener noreferrer">Voir la référence ↗</a><br>
+    10 · NANA / THE OUTSIDER — référence textuelle uniquement, sans visuel.
+  </div>
+</div>
+<div class="ug-footer"><span>— UNDERGROUND / PERSONAL ARCHIVE</span><span>PR—001 · 03 / 05</span></div>
 </section>
 <section id="femininity">
 <p class="kicker">04 / présence · identité · contradiction</p>
