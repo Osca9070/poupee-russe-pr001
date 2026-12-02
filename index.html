@@ -210,6 +210,56 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
 #avant-garde .avant-poster{border-color:#e9e5dc}
 #avant-garde .avant-plan{border-color:#8b8982}
 
+
+/* AVANT-GARDE — version éditoriale validée : sources réelles, palette charbon/béton/ivoire */
+.avant-page{background:#171715!important;color:#e9e5dc!important}
+.avant-page .kicker{color:#a52a27!important}
+.avant-page .num{color:#8b8982!important}
+.avant-page .section-copy{color:#c9c7bd}
+.avant-intro{max-width:620px;margin:5vh 0 0 auto}
+.avant-editorial{position:relative;display:grid;grid-template-columns:1.04fr .8fr 1.12fr;grid-template-rows:330px 320px;gap:22px;margin:7vh 0 3vh;align-items:stretch}
+.avant-image{position:relative;margin:0;overflow:hidden;background:#262623;border:6px solid #e9e5dc;box-shadow:10px 12px 0 rgba(0,0,0,.32);min-width:0}
+.avant-image img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(100%) contrast(1.13)}
+.avant-image figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.92));color:#f0ede5;font-size:9px;line-height:1.5;letter-spacing:.08em;text-transform:uppercase}
+.avant-image figcaption strong{font-size:12px;letter-spacing:.13em}
+.avant-image figcaption a{color:#f0ede5;text-underline-offset:3px}
+.avant-tag{position:absolute;z-index:2;left:9px;top:9px;padding:6px 8px;background:#a52a27;color:#f0ede5;font-size:8px;font-weight:900;letter-spacing:.13em}
+.avant-construct{grid-column:1;grid-row:1 / 3;transform:rotate(-1.5deg)}
+.avant-construct img{object-fit:contain;background:#d6d0c3;filter:grayscale(100%) contrast(1.05)}
+.avant-house{grid-column:2 / 4;grid-row:1;transform:rotate(1deg)}
+.avant-house img{object-position:center 42%}
+.avant-mossel{grid-column:2;grid-row:2;transform:rotate(-1deg)}
+.avant-mossel img{object-position:center 45%}
+.avant-folklore{grid-column:3;grid-row:2;transform:rotate(1.3deg)}
+.avant-folklore img{object-position:center 38%;filter:grayscale(100%) contrast(1.18)}
+.avant-type{position:absolute;z-index:4;left:27%;top:38%;width:30%;padding:13px 15px;background:#a52a27;color:#171715;transform:rotate(-3deg);box-shadow:7px 8px 0 rgba(0,0,0,.35)}
+.avant-cyr{display:block;font-size:clamp(21px,3.2vw,43px);font-weight:900;line-height:.82;letter-spacing:-.08em}
+.avant-type p{font-size:9px;font-weight:900;letter-spacing:.13em;line-height:1.4;margin:13px 0 0}
+.avant-type .avant-type-small{font-size:8px;font-weight:500;letter-spacing:.08em}
+.avant-code{display:block;margin-top:12px;border-top:1px solid rgba(23,23,21,.55);padding-top:7px;font-size:8px;letter-spacing:.15em}
+.avant-note{grid-column:1 / 4;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:15px 0;border-top:1px solid rgba(233,229,220,.3);border-bottom:1px solid rgba(233,229,220,.3);font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+.avant-note span{color:#a52a27;font-weight:900;white-space:nowrap}
+.avant-note p{max-width:430px;margin:0;color:#c9c7bd;line-height:1.6;letter-spacing:.06em}
+.avant-footerline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:8px;letter-spacing:.18em;color:#8b8982}
+@media(max-width:700px){
+ .avant-intro{margin:4vh 0 0}
+ .avant-editorial{grid-template-columns:1fr 1fr;grid-template-rows:300px 220px 240px;gap:13px;margin-top:5vh}
+ .avant-construct{grid-column:1;grid-row:1 / 3}
+ .avant-house{grid-column:2;grid-row:1}
+ .avant-mossel{grid-column:2;grid-row:2}
+ .avant-folklore{grid-column:1 / 3;grid-row:3}
+ .avant-type{left:28%;top:42%;width:44%;padding:10px;transform:rotate(-2deg)}
+ .avant-cyr{font-size:25px}
+ .avant-type p{font-size:8px;margin-top:8px}
+ .avant-type .avant-type-small{font-size:7px}
+ .avant-note{grid-column:1 / 3;display:block}
+ .avant-note p{margin-top:9px}
+ .avant-image{border-width:4px}
+ .avant-image figcaption{font-size:7px;padding:28px 8px 8px}
+ .avant-image figcaption strong{font-size:9px}
+ .avant-tag{font-size:7px;left:6px;top:6px;padding:5px}
+}
+
 </style>
 </head>
 <body>
@@ -262,27 +312,53 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
 
 <a class="source" href="https://www.vam.ac.uk/info/collection-selection-boxes-fashion-photography-1910-present" target="_blank" rel="noopener noreferrer">V&A / Fashion photography archive ↗</a>
 </section>
-<section class="redfield" id="avant-garde">
-<p class="kicker">02 / construction · photomontage · espace expérimental</p>
+<section class="redfield avant-page" id="avant-garde">
+<p class="kicker">02 / construction · photomontage · folklore · espace expérimental</p>
 <div class="heading"><h2>AVANT-<br>GARDE<span style="color:var(--paper)">!</span></h2><span class="num">02—05</span></div>
-<div class="avant-grid">
-  <div class="slash">К<br>О<br>Н<br>С<br>Т<br>Р<br>У<br>К<br>Ц<br>И<br>Я</div>
-  <div>
-    <div class="type-fragment">FORME / FONCTION / MOUVEMENT<br><span>LE PLAN DEVIENT IMAGE</span><br>CONSTRUIRE — DÉCOUPER — DÉPLACER</div>
-    <p class="section-copy">Une avant-garde qui transforme l’affiche, la photographie et l’architecture en terrain d’expérimentation. Des diagonales franches, des cercles, des lettres qui deviennent des formes.</p>
+<p class="section-copy avant-intro">Une archive de formes et de signes : l’avant-garde soviétique, l’architecture monumentale et les récits populaires slaves se rencontrent dans une même matière visuelle.</p>
+
+<div class="avant-editorial">
+  <figure class="avant-image avant-construct">
+    <span class="avant-tag">01 / CONSTRUCTIVISME · 1929</span>
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/1929.%20Обложка%20журнала%20«Строительство%20Москвы»%20№5.jpg" alt="Couverture de la revue Stroitelstvo Moskvy, mai 1929, composition constructiviste d’El Lissitzky">
+    <figcaption><strong>EL LISSITZKY</strong><br>Stroitel’stvo Moskvy · couverture, mai 1929<br><a href="https://commons.wikimedia.org/wiki/Category:Magazine_illustrations_by_El_Lissitzky" target="_blank" rel="noopener noreferrer">Archive des couvertures ↗</a></figcaption>
+  </figure>
+
+  <div class="avant-type">
+    <span class="avant-cyr">СТРОИТЕЛЬСТВО<br>МОСКВЫ</span>
+    <p>FORME / FONCTION / MOUVEMENT</p>
+    <p class="avant-type-small">LE PLAN DEVIENT IMAGE<br>CONSTRUIRE — DÉCOUPER — DÉPLACER</p>
+    <span class="avant-code">PR—001 / 02</span>
+  </div>
+
+  <figure class="avant-image avant-house">
+    <span class="avant-tag">02 / MOSCOU · CC0</span>
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Дом%20авиаторов%20на%20Беговой%20улице%20апрель%202014%2000.JPG" alt="Maison des Aviateurs, rue Begovaya à Moscou, photographie de Kf8">
+    <figcaption><strong>MAISON DES AVIATEURS</strong><br>Begovaya, Moscou · Kf8 · CC0 1.0<br><a href="https://commons.wikimedia.org/wiki/File:Дом_авиаторов_на_Беговой_улице_апрель_2014_00.JPG" target="_blank" rel="noopener noreferrer">Voir la source ↗</a></figcaption>
+  </figure>
+
+  <figure class="avant-image avant-mossel">
+    <span class="avant-tag">03 / MOSCOU · CC BY-SA 3.0</span>
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mosselprom_building.jpg" alt="Bâtiment Mosselprom à Moscou, photographie d’Andrey Kryuchenko">
+    <figcaption><strong>МОССЕЛЬПРОМ</strong><br>Mosselprom, Moscou · Andrey Kryuchenko<br><a href="https://commons.wikimedia.org/wiki/File:Mosselprom_building.jpg" target="_blank" rel="noopener noreferrer">Voir la source et la licence ↗</a></figcaption>
+  </figure>
+
+  <figure class="avant-image avant-folklore">
+    <span class="avant-tag">04 / FOLKLORE · 1889 · DOMAINE PUBLIC</span>
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Morozko%20by%20N.Karazin%20%281889%29.jpg" alt="Gravure de Morozko par Nikolay Karazin, publiée en 1889">
+    <figcaption><strong>NIKOLAY KARAZIN</strong><br>Morozko · illustration de conte, 1889<br><a href="https://commons.wikimedia.org/wiki/File:Morozko_by_N.Karazin_(1889).jpg" target="_blank" rel="noopener noreferrer">Voir l’original et le statut des droits ↗</a></figcaption>
+  </figure>
+
+  <div class="avant-note">
+    <span>ЧЕТЫРЕ ИСТОЧНИКА / QUATRE SOURCES</span>
+    <p>Affiche imprimée, béton vertical, façade urbaine, gravure populaire. Une même palette : charbon, gris minéral, ivoire et rouge sombre.</p>
   </div>
 </div>
-<div class="avant-collage" aria-label="Photographies et œuvres constructivistes">
-  <figure class="avant-poster"><span class="avant-tag">01 / 1919 · DOMAINE PUBLIC</span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Beat_the_Whites_with_the_Red_Wedge.jpg" alt="Affiche constructiviste Beat the Whites with the Red Wedge d’El Lissitzky"><figcaption>EL LISSITZKY / BEAT THE WHITES WITH THE RED WEDGE</figcaption></figure>
-  <figure class="avant-house"><span class="avant-tag">02 / MOSCOU · CC BY-SA 3.0</span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rusakovs_club_melnikov.JPG" alt="Club des travailleurs Rusakov à Moscou, conçu par Konstantin Melnikov, photographie de Stas Lobov"><figcaption>KONSTANTIN MELNIKOV / CLUB RUSAKOV / STAS LOBOV</figcaption></figure>
-  <figure class="avant-plan"><span class="avant-tag">03 / 1927 · DOMAINE PUBLIC</span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Melnikov_house_project.jpg" alt="Dessin du projet de la maison-atelier de Konstantin Melnikov, 1927"><figcaption>MELNIKOV / DESSIN DE PROJET / 1927</figcaption></figure>
-  <div class="avant-geometry" aria-hidden="true"><span></span><i></i><b>КОНСТРУКЦИЯ</b></div>
-  <div class="avant-index">ПР—001<br>FORM / 002</div>
+
+<div class="avant-footerline">
+  <span>АРХИТЕКТУРА / ГРАФИКА / СКАЗКА</span>
+  <span>IMAGE · ESPACE · MÉMOIRE</span>
 </div>
-<p class="avant-caption">IMAGE, ESPACE, TYPOGRAPHIE — RIEN N’EST FIXE.</p>
-<a class="source" href="https://commons.wikimedia.org/wiki/File:Beat_the_Whites_with_the_Red_Wedge.jpg" target="_blank" rel="noopener noreferrer">El Lissitzky / affiche de 1919 · domaine public ↗</a>
-<a class="source" href="https://commons.wikimedia.org/wiki/File:Rusakovs_club_melnikov.JPG" target="_blank" rel="noopener noreferrer">Stas Lobov / Club Rusakov · CC BY-SA 3.0 ↗</a>
-<a class="source" href="https://commons.wikimedia.org/wiki/File:Melnikov_house_project.jpg" target="_blank" rel="noopener noreferrer">Konstantin Melnikov / dessin de 1927 · domaine public ↗</a>
 </section>
 <section class="underground" id="underground">
 <p class="kicker">03 / indépendant · brut · fréquence parasite</p>
