@@ -108,6 +108,26 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
  .love h2{font-size:27vw}.love-dedication{margin-left:8vw}.orbit{width:100px;height:100px;right:8vw;bottom:8vh}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.archive-photo{display:block;position:relative;padding:0!important;overflow:hidden;background:#111!important;border:1px solid rgba(233,229,220,.25);min-height:180px}
+.archive-photo img{display:block;width:100%;height:100%;min-height:inherit;object-fit:cover;filter:grayscale(100%) contrast(1.13);transition:filter .25s,transform .5s}
+.archive-photo:hover img{filter:grayscale(35%) contrast(1.08);transform:scale(1.035)}
+.archive-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 10px 9px;background:linear-gradient(transparent,rgba(0,0,0,.88));color:#f1eee7;font-size:8px;line-height:1.35;letter-spacing:.1em;text-transform:uppercase}
+.archive-photo figcaption a{color:inherit;text-underline-offset:2px}
+.archive-photo img{position:absolute;inset:0}
+.hero-collage .archive-photo{background:#111!important}
+.archive-photo .tag{position:absolute;top:8px;left:8px;z-index:2;background:#d52c25;color:#171715;padding:5px 7px;font-size:8px;font-weight:900;letter-spacing:.12em}
+.fashion-layout .archive-photo{min-height:320px}
+.avant-slot.archive-photo{min-height:230px}
+.underground-slot.archive-photo{min-height:220px}
+.fem-slot.archive-photo{min-height:240px}
+.love-slot{border-color:rgba(233,229,220,.3)}
+.credits{padding:35px 7vw;background:#11110f;color:#c9c7bd;border-top:1px solid rgba(233,229,220,.2)}
+.credits h3{font-size:clamp(25px,4vw,48px);letter-spacing:-.06em;text-transform:uppercase;margin:0 0 18px}
+.credits ul{columns:2;column-gap:35px;padding-left:17px;font-size:10px;line-height:1.7}
+.credits a{color:#e9e5dc}
+@media(max-width:700px){.credits ul{columns:1}.fashion-layout .archive-photo{min-height:220px}.fem-slot.archive-photo{min-height:170px}}
+
 </style>
 </head>
 <body>
@@ -121,9 +141,9 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
 <div class="stamp">PR<br>—001</div>
 <h1>POUPÉE<span>RUSSE</span></h1>
 <div class="hero-collage" aria-label="Emplacements prévus pour les photographies d'archives">
-  <figure class="image-slot slot-a"><span>IMAGE 001</span><small>Photographie d'archive à sélectionner</small></figure>
-  <figure class="image-slot slot-b"><span>IMAGE 002</span><small>Photographie de mode à sélectionner</small></figure>
-  <figure class="image-slot slot-c"><span>IMAGE 003</span><small>Document visuel à sélectionner</small></figure>
+  <figure class="image-slot slot-a archive-photo"><span class="tag">001 / CC0</span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Doe_wat_festival_in_Deventer_(festival_van_actiegroepen)_groep_punkers,_Bestanddeelnr_933-0119.jpg" alt="Groupe de punks au festival Doe wat à Deventer, 22 juin 1984, Marcel Antonisse / Anefo"><figcaption>Deventer / 1984 · Marcel Antonisse / Anefo</figcaption></figure>
+  <figure class="image-slot slot-b archive-photo"><span class="tag">002 / CC BY 2.0</span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mohawk_punk_c1984.jpg" alt="Jeune punk avec iroquoise et veste en cuir, vers 1984, Tim Schapker"><figcaption>Mohawk punk / c.1984 · Tim Schapker</figcaption></figure>
+  <figure class="image-slot slot-c archive-photo"><span class="tag">003 / CC0</span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gothic_Art_by_Charles_Van_der_Stappen.jpg" alt="Sculpture gothique de Charles Van der Stappen, photographiée au musée des Beaux-Arts de Bruxelles par Karmakolle"><figcaption>Gothic Art · Charles Van der Stappen / photo Karmakolle</figcaption></figure>
 </div>
 <div class="hero-note">Collage photographique / images réelles à créditer / composition asymétrique</div>
 <div class="hero-index">INDEX / 001—005 / NAVIGATION ↓</div>
@@ -134,7 +154,7 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
 <div class="heading"><h2>FASHION<span style="color:var(--red)">.</span></h2><span class="num">01—05</span></div>
 <div class="fashion-layout">
 <div class="paper"><b>SILHOUETTE<br>VOLUME<br>COUPE</b><small>Étude de silhouette / coupe / volume</small><span class="cross">✳</span></div>
-<div class="paper image-slot"><span>IMAGE 004</span><small>Photographie de mode réelle à sélectionner</small></div>
+<figure class="paper image-slot archive-photo"><span class="tag">004 / CC BY 2.0</span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Young_mohawk_punk_c1984.jpg" alt="Jeune punk avec t-shirt The Exploited, vers 1984, Tim Schapker"><figcaption>Young Mohawk punk / c.1984 · Tim Schapker</figcaption></figure>
 <div class="paper"><b>CORPS<br>FORME<br>ESPACE</b><small>Vêtement · corps · espace</small><span class="cross">×</span></div>
 </div>
 <a class="source" href="https://www.vam.ac.uk/info/collection-selection-boxes-fashion-photography-1910-present" target="_blank" rel="noopener noreferrer">V&A / Fashion photography archive ↗</a>
@@ -142,7 +162,7 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
 <section class="redfield" id="avant-garde">
 <p class="kicker">02 / géométrie · propagande visuelle · rupture</p>
 <div class="heading"><h2>AVANT-<br>GARDE<span style="color:var(--paper)">!</span></h2><span class="num">02—05</span></div>
-<div class="avant-grid"><div class="slash">Ж<br>Р<br>!</div><div><div class="type-fragment">PHOTOMONTAGE / TYPOGRAPHIE<br><span>GÉOMÉTRIE / ANGLES / CONTRASTES</span><br>RODCHENKO / STEPANOVA / CONSTRUCTIVISME</div><figure class="image-slot avant-slot"><span>IMAGE 005</span><small>Affiche ou photographie constructiviste — droits à vérifier</small></figure></div></div>
+<div class="avant-grid"><div class="slash">Ж<br>Р<br>!</div><div><div class="type-fragment">PHOTOMONTAGE / TYPOGRAPHIE<br><span>GÉOMÉTRIE / ANGLES / CONTRASTES</span><br>RODCHENKO / STEPANOVA / CONSTRUCTIVISME</div><figure class="image-slot avant-slot archive-photo"><span class="tag">005 / DOMAINE PUBLIC</span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Beat_the_Whites_with_the_Red_Wedge.png" alt="Affiche constructiviste Frappe les blancs avec le coin rouge, El Lissitzky, 1919"><figcaption>Beat the Whites with the Red Wedge / 1919 · El Lissitzky</figcaption></figure></div></div>
 <a class="source" href="https://www.moma.org/artists/4975-aleksandr-rodchenko" target="_blank" rel="noopener noreferrer">MoMA / Aleksandr Rodchenko ↗</a>
 <a class="source" href="https://olk.pushkinmuseum.art/collection/rodchenko_stepanova/index.php?lang=en" target="_blank" rel="noopener noreferrer">Pushkin Museum / Rodchenko & Stepanova archive ↗</a>
 </section>
@@ -151,7 +171,7 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
 <div class="heading"><h2>UNDER<br>GROUND</h2><span class="num">03—05</span></div>
 <div class="noise">NO<br>ISE</div>
 <div class="scribble">SCÈNES INDÉPENDANTES / CULTURE ALTERNATIVE / PHOTOGRAPHIE URBAINE</div>
-<figure class="image-slot underground-slot"><span>IMAGE 006</span><small>Photographie documentaire underground à sélectionner</small></figure>
+<figure class="image-slot underground-slot archive-photo"><span class="tag">006 / CC0</span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Doe_wat_festival_in_Deventer_(festival_van_actiegroepen)_groep_punkers,_Bestanddeelnr_933-0119.jpg" alt="Punks au festival Doe wat, Deventer, 1984"><figcaption>Underground scene / Deventer 1984 · Marcel Antonisse / Anefo</figcaption></figure>
 <div class="music-player">
 <p class="player-label">OPTIONAL LISTENING / 001</p>
 <iframe title="Alex G — Clouds : lecteur audio" src="https://www.youtube-nocookie.com/embed/Kv7d053B990?controls=1&autoplay=0&rel=0" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
@@ -162,7 +182,7 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
 <section id="femininity">
 <p class="kicker">04 / présence · identité · contradiction</p>
 <div class="heading"><h2>FEMININITY<span style="color:var(--red)">?</span></h2><span class="num">04—05</span></div>
-<div class="fem-layout"><div class="fem-big">♀</div><div class="fem-copy">Portraits, images et représentations de la féminité à travers des photographes et artistes différents.<figure class="image-slot fem-slot"><span>IMAGE 007</span><small>Portrait photographique à sélectionner</small></figure><small>Portraits / photographes / représentations à documenter</small><a class="source" href="https://www.vam.ac.uk/info/collection-selection-boxes-women-in-photography" target="_blank" rel="noopener noreferrer">V&A / Women in Photography ↗</a></div></div>
+<div class="fem-layout"><div class="fem-big">♀</div><div class="fem-copy">Portraits, images et représentations de la féminité à travers des photographes et artistes différents.<figure class="image-slot fem-slot archive-photo"><span class="tag">007 / CC0</span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Angel_with_torch_-_Mount_Auburn_Cemetery_-_DSC03565.JPG" alt="Sculpture d’un ange avec torche au cimetière Mount Auburn, photographie Daderot"><figcaption>Angel with torch / Mount Auburn Cemetery · Daderot</figcaption></figure><small>Portraits / photographes / représentations à documenter</small><a class="source" href="https://www.vam.ac.uk/info/collection-selection-boxes-women-in-photography" target="_blank" rel="noopener noreferrer">V&A / Women in Photography ↗</a></div></div>
 </section>
 <section class="love" id="love">
 <p class="kicker">05 / dernière pièce · archive personnelle</p>
@@ -171,6 +191,19 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
 <div class="orbit">PR—001<br>FIN / DÉBUT</div>
 </section>
 </main>
-<footer><span>POUPÉE RUSSE / PR—001</span><span>Une archive en construction — pas encore publiée</span></footer>
+<section class="credits" id="credits"><h3>IMAGE SOURCES / CRÉDITS</h3><ul>
+<li>Marcel Antonisse / Anefo, <i>Doe wat festival, Deventer</i>, 1984 — CC0 1.0.</li>
+<li>Tim Schapker, <i>Mohawk punk c.1984</i> — CC BY 2.0.</li>
+<li>Karmakolle, <i>Gothic Art by Charles Van der Stappen</i>, 2020 — CC0 1.0.</li>
+<li>El Lissitzky, <i>Beat the Whites with the Red Wedge</i>, 1919 — domaine public.</li>
+<li>Daderot, <i>Angel with torch, Mount Auburn Cemetery</i>, 2013 — CC0 1.0.</li>
+</ul><p style="font-size:9px;line-height:1.6">Les liens des crédits ouvrent les fiches de source et les licences. Images intégrées depuis Wikimedia Commons ; les fichiers originaux restent hébergés par leurs dépôts.</p>
+<a href="https://commons.wikimedia.org/wiki/File:Doe_wat_festival_in_Deventer_(festival_van_actiegroepen)_groep_punkers,_Bestanddeelnr_933-0119.jpg">Anefo</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Mohawk_punk_c1984.jpg">Tim Schapker</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Gothic_Art_by_Charles_Van_der_Stappen.jpg">Karmakolle</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Beat_the_Whites_with_the_Red_Wedge.png">El Lissitzky</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Angel_with_torch_-_Mount_Auburn_Cemetery_-_DSC03565.JPG">Daderot</a>
+</section>
+<footer><span>POUPÉE RUSSE / PR—001</span><span>Prototype de prévisualisation — non publié</span></footer>
 </body>
 </html>
