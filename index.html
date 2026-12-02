@@ -66,6 +66,27 @@ h2{font-size:clamp(58px,12.5vw,165px);line-height:.78;letter-spacing:-.09em;text
 .love-dedication p{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);line-height:1.6}
 .orbit{position:absolute;right:8vw;bottom:10vh;width:150px;height:150px;border:1px dashed var(--grey);border-radius:50%;display:grid;place-items:center;color:var(--red);font-size:10px;letter-spacing:.18em;transform:rotate(-22deg)}
 footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:var(--grey)}
+/* Prototype: vrais visuels à intégrer après vérification des droits. */
+.hero-collage{position:absolute;inset:18vh 5vw 10vh 38vw;pointer-events:none}
+.image-slot{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:180px;padding:13px;border:1px dashed currentColor;background:repeating-linear-gradient(135deg,rgba(213,44,37,.14) 0 8px,transparent 8px 16px);color:inherit;overflow:hidden}
+.image-slot span{font-size:clamp(16px,2.4vw,30px);font-weight:900;letter-spacing:-.06em}
+.image-slot small{font-size:8px;line-height:1.4;letter-spacing:.1em;text-transform:uppercase;max-width:180px}
+.hero-collage .image-slot{position:absolute;box-shadow:8px 10px 0 rgba(0,0,0,.35);background-color:rgba(23,23,21,.85)}
+.slot-a{width:42%;height:64%;left:0;top:8%;transform:rotate(-8deg)}
+.slot-b{width:38%;height:52%;right:3%;top:0;transform:rotate(7deg);background-color:rgba(213,44,37,.92)!important}
+.slot-c{width:45%;height:45%;right:12%;bottom:0;transform:rotate(-4deg)}
+.avant-slot{margin-top:22px;min-height:130px;color:var(--black);background:repeating-linear-gradient(135deg,rgba(23,23,21,.12) 0 8px,transparent 8px 16px)}
+.underground-slot{position:absolute;left:48%;bottom:10%;width:35%;min-height:190px;transform:rotate(-7deg);background-color:rgba(255,255,255,.18)}
+.fem-slot{margin:28px 0;min-height:170px;color:var(--paper);background-color:rgba(255,255,255,.04)}
+.love-slot{margin-top:25px;min-height:160px;color:var(--paper);background-color:rgba(255,255,255,.04)}
+@media(max-width:700px){
+ .hero-collage{inset:22vh 3vw 13vh 29vw}
+ .hero-collage .image-slot{padding:8px}
+ .slot-a{width:55%;height:53%}.slot-b{width:48%;height:45%}.slot-c{width:57%;height:40%;right:3%}
+ .hero-note{z-index:3}
+ .underground-slot{left:40%;width:48%;bottom:7%;min-height:145px}
+ .fem-slot{min-height:130px}
+}
 @media(max-width:700px){
  .top{padding:12px 5vw}.hero{min-height:84svh;padding:7vh 6vw}
  .hero h1{font-size:clamp(72px,20vw,130px);margin-top:16vh}
@@ -86,15 +107,20 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
 <body>
 <header class="top"><a href="#accueil"><strong>PR—001</strong> / Poupée russe</a><span>Archive vivante · édition 01</span></header>
 <nav aria-label="Navigation principale">
-<a href="#fashion">01 Fashion</a><a href="#avant-garde">02 Avant-garde</a><a href="#underground">03 Underground</a><a href="#femininity">04 Femininity</a><a href="#love">05 Love</a>
+<a href="#fashion">001 / Fashion</a><a href="#avant-garde">002 / Avant-garde</a><a href="#underground">003 / Underground</a><a href="#femininity">004 / Femininity</a><a href="#love">005 / Love</a>
 </nav>
 <main>
 <section class="hero" id="accueil">
-<p class="micro">Dossier 001 / index visuel / éléments à documenter</p>
+<p class="micro">Dossier 001 / index visuel / archive photographique</p>
 <div class="stamp">PR<br>—001</div>
 <h1>POUPÉE<span>RUSSE</span></h1>
-<div class="hero-note">Mode éditorial expérimental<br>Composition asymétrique / archive visuelle</div>
-<div class="hero-index">INDEX / 01—05 / NAVIGATION ↓</div>
+<div class="hero-collage" aria-label="Emplacements prévus pour les photographies d'archives">
+  <figure class="image-slot slot-a"><span>IMAGE 001</span><small>Photographie d'archive à sélectionner</small></figure>
+  <figure class="image-slot slot-b"><span>IMAGE 002</span><small>Photographie de mode à sélectionner</small></figure>
+  <figure class="image-slot slot-c"><span>IMAGE 003</span><small>Document visuel à sélectionner</small></figure>
+</div>
+<div class="hero-note">Collage photographique / images réelles à créditer / composition asymétrique</div>
+<div class="hero-index">INDEX / 001—005 / NAVIGATION ↓</div>
 </section>
 <div class="ticker"><span>FASHION — FORM — NOISE — IMAGE — LOVE — CONSTRUCT / DECONSTRUCT —&nbsp;</span><span>FASHION — FORM — NOISE — IMAGE — LOVE — CONSTRUCT / DECONSTRUCT —&nbsp;</span></div>
 <section id="fashion">
@@ -102,7 +128,7 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
 <div class="heading"><h2>FASHION<span style="color:var(--red)">.</span></h2><span class="num">01—05</span></div>
 <div class="fashion-layout">
 <div class="paper"><b>SILHOUETTE<br>VOLUME<br>COUPE</b><small>Étude de silhouette / coupe / volume</small><span class="cross">✳</span></div>
-<div class="paper"><b>MODE<br>IMAGE<br>ARCHIVE</b><small>Photographie de mode / archive à sélectionner</small><span class="cross">↗</span></div>
+<div class="paper image-slot"><span>IMAGE 004</span><small>Photographie de mode réelle à sélectionner</small></div>
 <div class="paper"><b>CORPS<br>FORME<br>ESPACE</b><small>Vêtement · corps · espace</small><span class="cross">×</span></div>
 </div>
 <a class="source" href="https://www.vam.ac.uk/info/collection-selection-boxes-fashion-photography-1910-present" target="_blank" rel="noopener noreferrer">V&A / Fashion photography archive ↗</a>
@@ -110,7 +136,7 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
 <section class="redfield" id="avant-garde">
 <p class="kicker">02 / géométrie · propagande visuelle · rupture</p>
 <div class="heading"><h2>AVANT-<br>GARDE<span style="color:var(--paper)">!</span></h2><span class="num">02—05</span></div>
-<div class="avant-grid"><div class="slash">Ж<br>Р<br>!</div><div class="type-fragment">PHOTOMONTAGE / TYPOGRAPHIE<br><span>GÉOMÉTRIE / ANGLES / CONTRASTES</span><br>RODCHENKO / STEPANOVA / CONSTRUCTIVISME</div></div>
+<div class="avant-grid"><div class="slash">Ж<br>Р<br>!</div><div><div class="type-fragment">PHOTOMONTAGE / TYPOGRAPHIE<br><span>GÉOMÉTRIE / ANGLES / CONTRASTES</span><br>RODCHENKO / STEPANOVA / CONSTRUCTIVISME</div><figure class="image-slot avant-slot"><span>IMAGE 005</span><small>Affiche ou photographie constructiviste — droits à vérifier</small></figure></div></div>
 <a class="source" href="https://www.moma.org/artists/4975-aleksandr-rodchenko" target="_blank" rel="noopener noreferrer">MoMA / Aleksandr Rodchenko ↗</a>
 <a class="source" href="https://olk.pushkinmuseum.art/collection/rodchenko_stepanova/index.php?lang=en" target="_blank" rel="noopener noreferrer">Pushkin Museum / Rodchenko & Stepanova archive ↗</a>
 </section>
@@ -119,17 +145,18 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
 <div class="heading"><h2>UNDER<br>GROUND</h2><span class="num">03—05</span></div>
 <div class="noise">NO<br>ISE</div>
 <div class="scribble">SCÈNES INDÉPENDANTES / CULTURE ALTERNATIVE / PHOTOGRAPHIE URBAINE</div>
+<figure class="image-slot underground-slot"><span>IMAGE 006</span><small>Photographie documentaire underground à sélectionner</small></figure>
 <a class="source" href="https://sandy.bandcamp.com/track/clouds" target="_blank" rel="noopener noreferrer">Alex G / Bandcamp — Clouds ↗</a>
 </section>
 <section id="femininity">
 <p class="kicker">04 / présence · identité · contradiction</p>
 <div class="heading"><h2>FEMININITY<span style="color:var(--red)">?</span></h2><span class="num">04—05</span></div>
-<div class="fem-layout"><div class="fem-big">♀</div><div class="fem-copy">Portraits, images et représentations de la féminité à travers des photographes et artistes différents.<small>Portraits / photographes / représentations à documenter</small><a class="source" href="https://www.vam.ac.uk/info/collection-selection-boxes-women-in-photography" target="_blank" rel="noopener noreferrer">V&A / Women in Photography ↗</a></div></div>
+<div class="fem-layout"><div class="fem-big">♀</div><div class="fem-copy">Portraits, images et représentations de la féminité à travers des photographes et artistes différents.<figure class="image-slot fem-slot"><span>IMAGE 007</span><small>Portrait photographique à sélectionner</small></figure><small>Portraits / photographes / représentations à documenter</small><a class="source" href="https://www.vam.ac.uk/info/collection-selection-boxes-women-in-photography" target="_blank" rel="noopener noreferrer">V&A / Women in Photography ↗</a></div></div>
 </section>
 <section class="love" id="love">
 <p class="kicker">05 / dernière pièce · archive personnelle</p>
 <div class="heading"><h2>LOVE<span>.</span></h2><span class="num">05—05</span></div>
-<div class="love-dedication"><strong>ANGÈL.</strong><p>Une section à part.<br>Photographies et œuvres réelles, choisies et créditées.<br>À composer ensemble.</p></div>
+<div class="love-dedication"><strong>ANGÈL.</strong><p>Une dédicace personnelle, écrite par Oscar.<br>Photographies et œuvres réelles, choisies et créditées.</p><figure class="image-slot love-slot"><span>IMAGE 008</span><small>Image finale à sélectionner et créditer</small></figure></div>
 <div class="orbit">PR—001<br>FIN / DÉBUT</div>
 </section>
 </main>
