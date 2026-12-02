@@ -164,6 +164,26 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
 .chain-rail{position:absolute;right:-2.2vw;top:-18px;bottom:-18px;width:clamp(32px,5vw,68px);z-index:4;opacity:.82;background-image:url('https://lpc.opengameart.org/sites/default/files/chain.png');background-size:100% auto;background-repeat:repeat-y;background-position:center;filter:grayscale(1) brightness(1.45) contrast(1.2);mix-blend-mode:screen;pointer-events:none}
 @media(max-width:700px){.fashion-debris{min-height:150px;gap:8px;margin:4vh 0}.debris-torn{width:38%;height:130px}.debris-orb{width:30%;height:125px}.debris-glass{width:24%;height:112px}.chain-rail{right:-3vw;width:34px}}
 
+
+/* 002 — Avant-garde: asymmetric constructivist photo composition */
+.avant-collage{position:relative;min-height:640px;margin:6vh 0 0;isolation:isolate}
+.avant-collage figure{position:absolute;margin:0;overflow:hidden;background:#171715;box-shadow:12px 14px 0 rgba(23,23,21,.25);border:7px solid #e9e5dc}
+.avant-collage figure img{display:block;width:100%;height:100%;object-fit:cover}
+.avant-collage figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 10px 9px;background:linear-gradient(transparent,rgba(0,0,0,.9));color:#fff;font-size:8px;letter-spacing:.1em;line-height:1.35}
+.avant-tag{position:absolute;z-index:2;top:8px;left:8px;background:#d52c25;color:#171715;padding:6px 8px;font-size:8px;font-weight:900;letter-spacing:.12em}
+.avant-poster{z-index:3;left:4%;top:0;width:38%;height:82%;transform:rotate(-4deg)}
+.avant-poster img{object-fit:contain!important;background:#171715}
+.avant-house{z-index:2;right:4%;top:7%;width:43%;height:59%;transform:rotate(3deg)}
+.avant-plan{z-index:4;left:34%;bottom:0;width:34%;height:40%;transform:rotate(2deg)}
+.avant-plan img{object-fit:contain!important;background:#e9e5dc}
+.avant-geometry{position:absolute;z-index:1;right:0;bottom:1%;width:44%;height:40%;pointer-events:none}
+.avant-geometry span{position:absolute;width:185px;height:185px;border:18px solid #171715;border-radius:50%;right:2%;top:0}
+.avant-geometry i{position:absolute;width:0;height:0;border-top:125px solid transparent;border-bottom:125px solid transparent;border-left:220px solid #d52c25;left:0;top:10%;transform:rotate(-24deg)}
+.avant-geometry b{position:absolute;right:0;bottom:0;font-size:clamp(10px,1.3vw,16px);letter-spacing:.22em;color:#171715;transform:rotate(-90deg);transform-origin:right bottom}
+.avant-index{position:absolute;left:1%;bottom:3%;font-size:9px;letter-spacing:.18em;line-height:1.7;color:#171715;font-weight:900;transform:rotate(-8deg)}
+.avant-caption{margin:4vh 0 0 auto;max-width:380px;text-align:right;font-size:10px;font-weight:900;letter-spacing:.2em;color:#171715}
+@media(max-width:700px){.avant-collage{min-height:470px;margin-top:5vh}.avant-poster{left:1%;width:49%;height:72%}.avant-house{right:0;width:50%;height:49%;top:10%}.avant-plan{left:28%;width:43%;height:34%;bottom:0}.avant-geometry{width:48%;height:36%;bottom:1%}.avant-geometry span{width:105px;height:105px;border-width:11px}.avant-geometry i{border-top-width:75px;border-bottom-width:75px;border-left-width:135px}.avant-index{font-size:7px}.avant-caption{font-size:8px}}
+
 </style>
 </head>
 <body>
@@ -207,16 +227,26 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
 <a class="source" href="https://www.vam.ac.uk/info/collection-selection-boxes-fashion-photography-1910-present" target="_blank" rel="noopener noreferrer">V&A / Fashion photography archive ↗</a>
 </section>
 <section class="redfield" id="avant-garde">
-<p class="kicker">02 / géométrie · propagande visuelle · rupture</p>
+<p class="kicker">02 / construction · photomontage · espace expérimental</p>
 <div class="heading"><h2>AVANT-<br>GARDE<span style="color:var(--paper)">!</span></h2><span class="num">02—05</span></div>
-<div class="avant-grid"><div class="slash">Ж<br>Р<br>!</div><div><div class="type-fragment">PHOTOMONTAGE / TYPOGRAPHIE<br><span>GÉOMÉTRIE / ANGLES / CONTRASTES</span><br>RODCHENKO / STEPANOVA / CONSTRUCTIVISME</div><figure class="image-slot avant-slot archive-photo"><span class="tag">005 / DOMAINE PUBLIC</span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Beat_the_Whites_with_the_Red_Wedge.png" alt="Affiche constructiviste Frappe les blancs avec le coin rouge, El Lissitzky, 1919"><figcaption>Beat the Whites with the Red Wedge / 1919 · El Lissitzky</figcaption></figure></div></div>
-<div class="photo-scatter" style="min-height:360px;margin-top:4vh">
-<figure class="p1"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Beat_the_Whites_with_the_Red_Wedge.png" alt="Affiche constructiviste El Lissitzky"><figcaption>El Lissitzky / 1919</figcaption></figure>
-<figure class="p2"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Moscow,_Arhitektora_Melnikova_Street_April_2025_10.jpg" alt="Architecture de Moscou"><figcaption>Moscow / brutalist forms</figcaption></figure>
-<figure class="p3"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Albi-cathedral-choir-screen-gothic-sculpture.jpg" alt="Détail sculpté gothique"><figcaption>Stone / ornament</figcaption></figure>
+<div class="avant-grid">
+  <div class="slash">К<br>О<br>Н<br>С<br>Т<br>Р<br>У<br>К<br>Ц<br>И<br>Я</div>
+  <div>
+    <div class="type-fragment">FORME / FONCTION / MOUVEMENT<br><span>LE PLAN DEVIENT IMAGE</span><br>CONSTRUIRE — DÉCOUPER — DÉPLACER</div>
+    <p class="section-copy">Une avant-garde qui transforme l’affiche, la photographie et l’architecture en terrain d’expérimentation. Des diagonales franches, des cercles, des lettres qui deviennent des formes.</p>
+  </div>
 </div>
-<a class="source" href="https://www.moma.org/artists/4975-aleksandr-rodchenko" target="_blank" rel="noopener noreferrer">MoMA / Aleksandr Rodchenko ↗</a>
-<a class="source" href="https://olk.pushkinmuseum.art/collection/rodchenko_stepanova/index.php?lang=en" target="_blank" rel="noopener noreferrer">Pushkin Museum / Rodchenko & Stepanova archive ↗</a>
+<div class="avant-collage" aria-label="Photographies et œuvres constructivistes">
+  <figure class="avant-poster"><span class="avant-tag">01 / 1919–1920 · DOMAINE PUBLIC</span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Beat_the_Whites_with_the_Red_Wedge.jpg" alt="Affiche constructiviste Beat the Whites with the Red Wedge d’El Lissitzky"><figcaption>EL LISSITZKY / BEAT THE WHITES WITH THE RED WEDGE</figcaption></figure>
+  <figure class="avant-house"><span class="avant-tag">02 / MOSCOU · CC BY-SA 3.0</span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Melnikov_House_photo_by_Arssenev.jpg" alt="Maison-atelier de l’architecte Konstantin Melnikov à Moscou, photographie de Sergei Arssenev"><figcaption>KONSTANTIN MELNIKOV / MAISON-ATELIER / SERGEI ARSSENEV</figcaption></figure>
+  <figure class="avant-plan"><span class="avant-tag">03 / 1927 · DOMAINE PUBLIC</span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Melnikov_house_project.jpg" alt="Dessin du projet de la maison-atelier de Konstantin Melnikov, 1927"><figcaption>MELNIKOV / DESSIN DE PROJET / 1927</figcaption></figure>
+  <div class="avant-geometry" aria-hidden="true"><span></span><i></i><b>КОНСТРУКЦИЯ</b></div>
+  <div class="avant-index">ПР—001<br>FORM / 002</div>
+</div>
+<p class="avant-caption">IMAGE, ESPACE, TYPOGRAPHIE — RIEN N’EST FIXE.</p>
+<a class="source" href="https://commons.wikimedia.org/wiki/File:Beat_the_Whites_with_the_Red_Wedge.jpg" target="_blank" rel="noopener noreferrer">El Lissitzky / affiche, fiche et domaine public ↗</a>
+<a class="source" href="https://commons.wikimedia.org/wiki/File:Melnikov_House_photo_by_Arssenev.jpg" target="_blank" rel="noopener noreferrer">Melnikov House / photographie, CC BY-SA 3.0 ↗</a>
+<a class="source" href="https://commons.wikimedia.org/wiki/File:Melnikov_house_project.jpg" target="_blank" rel="noopener noreferrer">Melnikov House / dessin de projet, domaine public ↗</a>
 </section>
 <section class="underground" id="underground">
 <p class="kicker">03 / indépendant · brut · fréquence parasite</p>
@@ -265,6 +295,9 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
 <li>Marc-Julien-Photography, <i>Albi Cathedral gothic choir screen</i>, 2025 — CC0 1.0.</li>
 <li>El Lissitzky, <i>Beat the Whites with the Red Wedge</i>, 1919 — domaine public.</li>
 <li>Jon Sullivan, <i>Highgate Cemetery Angel Statue</i>, 2016 — CC0 1.0.</li>
+<li>El Lissitzky, <i>Beat the Whites with the Red Wedge</i>, 1919–1920 — domaine public, Wikimedia Commons.</li>
+<li>Sergei Arssenev, <i>Melnikov House</i>, 2007 — CC BY-SA 3.0.</li>
+<li>Konstantin Melnikov, <i>Melnikov house project</i>, 1927 — œuvre du domaine public.</li>
 <li>Pink Sherbet Photography, <i>Torn Ripped Wrinkled Damaged Paper</i>, 2012 — CC BY 2.0.</li>
 <li>Seth Whales, <i>Vivienne Westwood Shop with Orb logo</i>, Cardiff, 2014 — CC BY-SA 3.0.</li>
 <li><i>Bordures décoratives</i>, fragments de vitraux gothiques, XIIIe–XIVe siècles — domaine public.</li>
@@ -275,6 +308,9 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
 <a href="https://commons.wikimedia.org/wiki/File:Albi-cathedral-choir-screen-gothic-sculpture.jpg">Marc-Julien-Photography</a> ·
 <a href="https://commons.wikimedia.org/wiki/File:Beat_the_Whites_with_the_Red_Wedge.png">El Lissitzky</a> ·
 <a href="https://commons.wikimedia.org/wiki/File:Highgate_Cemetery_Angel_Statue.png">Jon Sullivan</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Beat_the_Whites_with_the_Red_Wedge.jpg">El Lissitzky / Red Wedge</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Melnikov_House_photo_by_Arssenev.jpg">Sergei Arssenev / Melnikov House</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Melnikov_house_project.jpg">Konstantin Melnikov / project drawing</a> ·
 <a href="https://commons.wikimedia.org/wiki/File:Torn_Ripped_Wrinkled_Damaged_Paper_Free_High_Resolution_Texture_Creative_Commons_(8077074905).jpg">Pink Sherbet Photography</a> ·
 <a href="https://commons.wikimedia.org/wiki/File:Vivienne_Westwood_Shop_with_Orb_logo_above_brand_name_in_typical_letters.jpg">Seth Whales / Orb</a> ·
 <a href="https://commons.wikimedia.org/wiki/File:Bordures_d%C3%A9coratives.jpg">Gothic glass details</a> ·
