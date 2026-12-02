@@ -211,6 +211,16 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
 #avant-garde .avant-plan{border-color:#8b8982}
 
 
+/* Barbican / Angèle — cartouche éditorial */
+.angelle-architecture{display:grid;grid-template-columns:.75fr 1.25fr;gap:28px;align-items:start;margin:5vh 0 6vh;padding:24px 0;border-top:1px solid rgba(233,229,220,.35);border-bottom:1px solid rgba(233,229,220,.35)}
+.angelle-index{font-size:8px;letter-spacing:.2em;color:#a52a27;font-weight:900}
+.angelle-title{grid-column:1;grid-row:2;font-size:clamp(35px,6vw,76px);font-weight:900;line-height:.82;letter-spacing:-.09em}
+.angelle-title span{color:#a52a27}
+.angelle-copy{grid-column:2;grid-row:1 / 3;max-width:570px;font-family:Georgia,serif;font-size:clamp(17px,2.1vw,24px);line-height:1.28;color:#e9e5dc}
+.angelle-copy p{margin:0 0 18px}
+.angelle-copy p:last-child{margin-bottom:0;color:#c9c7bd}
+@media(max-width:700px){.angelle-architecture{grid-template-columns:1fr;gap:16px;margin:4vh 0}.angelle-title{grid-column:1;grid-row:2;font-size:clamp(42px,12vw,66px)}.angelle-copy{grid-column:1;grid-row:3;font-size:18px}}
+
 /* AVANT-GARDE — version éditoriale validée : sources réelles, palette charbon/béton/ivoire */
 .avant-page{background:#171715!important;color:#e9e5dc!important}
 .avant-page .kicker{color:#a52a27!important}
@@ -332,9 +342,9 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
   </div>
 
   <figure class="avant-image avant-house">
-    <span class="avant-tag">02 / MOSCOU · CC BY 2.0</span>
-    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Moscow%2C%20Begovaya%20Street%2034%20%2814206055139%29.jpg" alt="Maison des Aviateurs, rue Begovaya à Moscou, photographie nocturne de Sergey Norin">
-    <figcaption><strong>MAISON DES AVIATEURS</strong><br>Begovaya, Moscou · Sergey Norin · 2014 · CC BY 2.0<br><a href="https://commons.wikimedia.org/wiki/File:Moscow,_Begovaya_Street_34_(14206055139).jpg" target="_blank" rel="noopener noreferrer">Voir la source et la licence ↗</a></figcaption>
+    <span class="avant-tag">02 / LONDRES · CC BY 2.0</span>
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Barbican.jpg" alt="Architecture brutaliste du Barbican Centre à Londres, photographie noir et blanc de Rich, 7 mars 2009">
+    <figcaption><strong>THE BARBICAN</strong><br>Londres · Rich · 7 mars 2009 · CC BY 2.0<br><a href="https://commons.wikimedia.org/wiki/File:The_Barbican.jpg" target="_blank" rel="noopener noreferrer">Voir la photographie originale et la licence ↗</a></figcaption>
   </figure>
 
   <figure class="avant-image avant-mossel">
@@ -351,9 +361,19 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
 
   <div class="avant-note">
     <span>ЧЕТЫРЕ ИСТОЧНИКА / QUATRE SOURCES</span>
-    <p>Affiche imprimée, béton vertical, façade urbaine, gravure populaire. Une même palette : charbon, gris minéral, ivoire et rouge sombre. La photographie hivernale de Mosselprom choisie comme référence reste consultable séparément : ses droits de reproduction ne sont pas établis.</p>
+    <p>Affiche imprimée, architecture brutaliste, façade moscovite, gravure populaire. Une même palette : charbon, gris minéral, ivoire et rouge sombre. La photographie du Barbican apporte une géométrie monumentale à cette archive.</p>
   </div>
 </div>
+
+
+<article class="angelle-architecture" aria-label="Texte dédié à Angèle, inspiré par l'architecture du Barbican">
+  <div class="angelle-index">ARCHIVE PERSONNELLE / ANGÈLE</div>
+  <div class="angelle-title">MONUMENTAL<br>PROPORTIONS<span>.</span></div>
+  <div class="angelle-copy">
+    <p>L'alignement de ses poutres, la précision de ses angles, l'équilibre de ses proportions. Chaque ligne semble avoir été pensée pour trouver sa place dans un ensemble monumental.</p>
+    <p>Une architecture aussi imposante que la beauté qu'elle cherche à représenter.</p>
+  </div>
+</article>
 
 <div class="avant-footerline">
   <span>АРХИТЕКТУРА / ГРАФИКА / СКАЗКА</span>
@@ -410,6 +430,7 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
 <li>El Lissitzky, <i>Beat the Whites with the Red Wedge</i>, 1919 — domaine public. <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener noreferrer">Public Domain Mark</a>.</li>
 <li>Stas Lobov, <i>Rusakov Workers’ Club</i>, 2008 — <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Crédit et partage à l’identique requis.</li>
 <li>Konstantin Melnikov, <i>Melnikov house project</i>, 1927 — œuvre du domaine public ; reproduction signalée comme PD-Art sur Wikimedia Commons.</li>
+<li>Rich, <i>The Barbican</i>, photographie du Barbican Centre en noir et blanc, 7 mars 2009 — <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>. Crédit : Rich / Flickr ; image consultée sur Wikimedia Commons. Modifications : recadrage et intégration dans la mise en page.</li>
 <li>Pink Sherbet Photography, <i>Torn Ripped Wrinkled Damaged Paper</i>, 2012 — CC BY 2.0.</li>
 <li>Seth Whales, <i>Vivienne Westwood Shop with Orb logo</i>, Cardiff, 2014 — CC BY-SA 3.0.</li>
 <li><i>Bordures décoratives</i>, fragments de vitraux gothiques, XIIIe–XIVe siècles — domaine public.</li>
