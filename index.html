@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171717">
+<title>POUPÉE RUSSE — PR—001</title>
+<style>
+:root{--black:#171715;--paper:#e9e5dc;--red:#d52c25;--acid:#d5df52;--grey:#8b8982;--line:rgba(233,229,220,.25)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:65px}
+body{margin:0;background:var(--black);color:var(--paper);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+a{color:inherit}
+::selection{background:var(--red);color:var(--paper)}
+.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:13px 4vw;background:rgba(23,23,21,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(12px);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.top a{text-decoration:none}.top strong{color:var(--red)}
+nav{display:flex;gap:clamp(10px,2.4vw,32px);flex-wrap:wrap;padding:12px 4vw;border-bottom:1px solid var(--line);font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+nav a{text-decoration:none;color:#aaa}nav a:hover{color:var(--red)}
+.hero{min-height:91svh;position:relative;padding:8vh 6vw 7vh;overflow:hidden;border-bottom:1px solid var(--line);isolation:isolate}
+.hero:before{content:"";position:absolute;width:52vw;height:52vw;max-width:680px;max-height:680px;border:1px solid rgba(233,229,220,.23);border-radius:50%;right:-12vw;top:9vh;z-index:-1}
+.hero:after{content:"";position:absolute;width:32vw;height:32vw;max-width:400px;max-height:400px;background:var(--red);clip-path:polygon(50% 0,100% 100%,0 78%);right:13vw;top:22vh;transform:rotate(13deg);z-index:-2}
+.micro{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
+.hero h1{font-size:clamp(78px,17vw,230px);line-height:.72;letter-spacing:-.105em;text-transform:uppercase;margin:12vh 0 0;font-weight:900;position:relative;z-index:2}
+.hero h1 span{display:block;color:var(--red);margin-left:12vw}
+.hero-note{position:absolute;right:8vw;bottom:12vh;max-width:190px;font-size:11px;line-height:1.5;transform:rotate(4deg);border:1px solid var(--paper);padding:12px;background:var(--black)}
+.hero-index{position:absolute;left:6vw;bottom:5vh;font-size:10px;letter-spacing:.18em;color:var(--grey)}
+.stamp{position:absolute;right:8vw;top:10vh;border:2px solid var(--red);color:var(--red);width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:900;transform:rotate(17deg)}
+.ticker{overflow:hidden;white-space:nowrap;background:var(--red);color:var(--black);font-weight:900;font-size:12px;letter-spacing:.18em;padding:11px 0;text-transform:uppercase}
+.ticker span{display:inline-block;padding-left:4vw}
+section{position:relative;min-height:92svh;padding:clamp(70px,10vh,130px) 7vw;border-bottom:1px solid var(--line);overflow:hidden}
+.kicker{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 25px}
+.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+h2{font-size:clamp(58px,12.5vw,165px);line-height:.78;letter-spacing:-.09em;text-transform:uppercase;margin:0;font-weight:900}
+.num{font-size:11px;letter-spacing:.18em;color:var(--grey);padding-top:8px}
+.note{font-size:11px;line-height:1.5;max-width:210px;color:#b8b5ad}
+.fashion-layout{display:grid;grid-template-columns:1.1fr .8fr 1fr;gap:2vw;align-items:center;margin-top:8vh}
+.paper{background:var(--paper);color:var(--black);padding:16px;min-height:250px;position:relative;box-shadow:8px 10px 0 rgba(0,0,0,.3)}
+.paper:nth-child(1){transform:rotate(-4deg);margin-top:20px}
+.paper:nth-child(2){transform:rotate(3deg);min-height:320px;background:var(--red);color:var(--paper);margin-top:-35px}
+.paper:nth-child(3){transform:rotate(-2deg);margin-top:48px}
+.paper b{font-size:clamp(25px,4vw,56px);line-height:.85;letter-spacing:-.08em;display:block;text-transform:uppercase}
+.paper small{display:block;margin-top:20px;font-size:9px;letter-spacing:.13em;text-transform:uppercase}
+.paper .cross{position:absolute;right:15px;bottom:15px;font-size:40px}
+.source{display:inline-block;margin-top:24px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;text-underline-offset:4px}
+.redfield{background:var(--red);color:var(--black)}
+.redfield .kicker{color:rgba(23,23,21,.7)}
+.redfield .num{color:rgba(23,23,21,.65)}
+.avant-grid{margin-top:8vh;display:grid;grid-template-columns:1fr 1.5fr;gap:4vw;align-items:center}
+.slash{font-size:clamp(90px,18vw,240px);line-height:.7;font-weight:900;letter-spacing:-.12em;transform:rotate(-11deg)}
+.type-fragment{border-top:1px solid var(--black);border-bottom:1px solid var(--black);padding:20px 0;font-size:clamp(18px,3vw,34px);font-weight:800;line-height:1.05;text-transform:uppercase}
+.type-fragment span{font-family:Georgia,serif;font-style:italic;font-weight:400}
+.underground{background:#c9c7bd;color:#171715}
+.underground .kicker,.underground .num{color:#55534d}
+.underground h2{font-size:clamp(65px,14vw,180px)}
+.underground .noise{position:absolute;right:7vw;top:34%;font-size:clamp(48px,10vw,130px);font-weight:900;color:var(--red);transform:rotate(90deg);letter-spacing:-.1em}
+.underground .scribble{font-family:Georgia,serif;font-style:italic;font-size:clamp(20px,4vw,42px);max-width:350px;transform:rotate(-5deg);margin:9vh 0 0 13vw}
+.underground .source{color:#171715}
+.fem-layout{margin-top:7vh;display:grid;grid-template-columns:1.3fr .7fr;gap:5vw;align-items:center}
+.fem-big{font-size:clamp(100px,22vw,280px);font-weight:900;letter-spacing:-.13em;line-height:.7;color:var(--red);writing-mode:vertical-rl;transform:rotate(180deg)}
+.fem-copy{max-width:440px;font-family:Georgia,serif;font-size:clamp(20px,3vw,36px);line-height:1.1}
+.fem-copy small{display:block;font:10px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;margin-top:35px;color:var(--grey)}
+.love{min-height:105svh;background:var(--black)}
+.love h2{font-size:clamp(100px,24vw,310px);color:var(--red)}
+.love-dedication{margin:8vh 0 0 17vw;border-left:3px solid var(--red);padding:8px 0 8px 22px;max-width:430px}
+.love-dedication strong{font-size:clamp(32px,7vw,80px);letter-spacing:-.08em;line-height:.85}
+.love-dedication p{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);line-height:1.6}
+.orbit{position:absolute;right:8vw;bottom:10vh;width:150px;height:150px;border:1px dashed var(--grey);border-radius:50%;display:grid;place-items:center;color:var(--red);font-size:10px;letter-spacing:.18em;transform:rotate(-22deg)}
+footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:var(--grey)}
+.music-player{position:relative;z-index:2;margin:7vh 0 0 auto;max-width:390px;padding:14px;border:1px solid rgba(23,23,21,.55);background:rgba(23,23,21,.08);transform:rotate(1.5deg)}
+.music-player .player-label{font-size:9px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 10px}
+.music-player iframe{display:block;width:100%;height:166px;border:0;background:#171715}
+.music-player .player-credit{font-size:9px;line-height:1.5;margin:9px 0 0;letter-spacing:.06em}
+.music-player a{color:inherit;text-underline-offset:3px}
+.music-player .player-link{display:inline-block;margin-top:8px;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+/* Prototype: vrais visuels à intégrer après vérification des droits. */
+.hero-collage{position:absolute;inset:18vh 5vw 10vh 38vw;pointer-events:none}
+.image-slot{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:180px;padding:13px;border:1px dashed currentColor;background:repeating-linear-gradient(135deg,rgba(213,44,37,.14) 0 8px,transparent 8px 16px);color:inherit;overflow:hidden}
+.image-slot span{font-size:clamp(16px,2.4vw,30px);font-weight:900;letter-spacing:-.06em}
+.image-slot small{font-size:8px;line-height:1.4;letter-spacing:.1em;text-transform:uppercase;max-width:180px}
+.hero-collage .image-slot{position:absolute;box-shadow:8px 10px 0 rgba(0,0,0,.35);background-color:rgba(23,23,21,.85)}
+.slot-a{width:42%;height:64%;left:0;top:8%;transform:rotate(-8deg)}
+.slot-b{width:38%;height:52%;right:3%;top:0;transform:rotate(7deg);background-color:rgba(213,44,37,.92)!important}
+.slot-c{width:45%;height:45%;right:12%;bottom:0;transform:rotate(-4deg)}
+.avant-slot{margin-top:22px;min-height:130px;color:var(--black);background:repeating-linear-gradient(135deg,rgba(23,23,21,.12) 0 8px,transparent 8px 16px)}
+.underground-slot{position:absolute;left:48%;bottom:10%;width:35%;min-height:190px;transform:rotate(-7deg);background-color:rgba(255,255,255,.18)}
+.fem-slot{margin:28px 0;min-height:170px;color:var(--paper);background-color:rgba(255,255,255,.04)}
+.love-slot{margin-top:25px;min-height:160px;color:var(--paper);background-color:rgba(255,255,255,.04)}
+@media(max-width:700px){
+ .hero-collage{inset:22vh 3vw 13vh 29vw}
+ .hero-collage .image-slot{padding:8px}
+ .slot-a{width:55%;height:53%}.slot-b{width:48%;height:45%}.slot-c{width:57%;height:40%;right:3%}
+ .hero-note{z-index:3}
+ .underground-slot{left:40%;width:48%;bottom:7%;min-height:145px}
+ .fem-slot{min-height:130px}
+}
+@media(max-width:700px){
+ .top{padding:12px 5vw}.hero{min-height:84svh;padding:7vh 6vw}
+ .hero h1{font-size:clamp(72px,20vw,130px);margin-top:16vh}
+ .hero:before{width:85vw;height:85vw;right:-30vw;top:20vh}.hero:after{width:55vw;height:55vw;right:5vw;top:30vh}
+ .hero-note{right:7vw;bottom:13vh;max-width:145px;font-size:10px}
+ .stamp{width:60px;height:60px;right:9vw;top:8vh}
+ section{padding:80px 6vw;min-height:85svh}
+ .fashion-layout{grid-template-columns:1fr 1fr;gap:15px;margin-top:7vh}
+ .paper{min-height:185px;padding:12px}.paper:nth-child(2){min-height:220px;margin-top:0}.paper:nth-child(3){grid-column:1/3;min-height:140px;margin:0 8vw}
+ .avant-grid{grid-template-columns:.7fr 1.3fr;gap:15px}.slash{font-size:25vw}
+ .underground .noise{right:0;top:48%}.underground .scribble{margin:10vh 0 0 4vw;max-width:250px}
+ .fem-layout{grid-template-columns:.6fr 1.4fr;gap:18px}.fem-big{font-size:36vw}
+ .love h2{font-size:27vw}.love-dedication{margin-left:8vw}.orbit{width:100px;height:100px;right:8vw;bottom:8vh}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Mobile readability: keep complete words visible instead of clipping headings and labels */
+*{min-width:0}
+body,main,section,article,figure,figcaption,p,a,small,span,strong{overflow-wrap:break-word;word-break:normal;hyphens:none}
+.heading{min-width:0}
+.heading h2{max-width:100%;min-width:0}
+@media(max-width:700px){
+  .heading h2{font-size:clamp(40px,10.8vw,72px);line-height:.9;letter-spacing:-.07em}
+  #underground h2{font-size:clamp(39px,10.2vw,66px);line-height:.9;letter-spacing:-.075em}
+  .love-melancholy .heading h2{font-size:clamp(52px,16vw,92px)}
+  .love-melancholy .heading h2 .love-subtitle{font-size:clamp(15px,4.2vw,23px);letter-spacing:.08em}
+  .avant-note span{white-space:normal}
+  .fem-photo-reference{display:flex;align-items:flex-start;background:#171715;border:1px solid #777}
+  .fem-photo-reference .fem-photo-tag{position:relative;left:auto;top:auto;margin:9px}
+}
+
+
+.archive-photo{display:block;position:relative;padding:0!important;overflow:hidden;background:#111!important;border:1px solid rgba(233,229,220,.25);min-height:180px}
+.archive-photo img{display:block;width:100%;height:100%;min-height:inherit;object-fit:cover;filter:grayscale(100%) contrast(1.13);transition:filter .25s,transform .5s}
+.archive-photo:hover img{filter:grayscale(35%) contrast(1.08);transform:scale(1.035)}
+.archive-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 10px 9px;background:linear-gradient(transparent,rgba(0,0,0,.88));color:#f1eee7;font-size:8px;line-height:1.35;letter-spacing:.1em;text-transform:uppercase}
+.archive-photo figcaption a{color:inherit;text-underline-offset:2px}
+.archive-photo img{position:absolute;inset:0}
+.hero-collage .archive-photo{background:#111!important}
+.archive-photo .tag{position:absolute;top:8px;left:8px;z-index:2;background:#d52c25;color:#171715;padding:5px 7px;font-size:8px;font-weight:900;letter-spacing:.12em}
+.fashion-layout .archive-photo{min-height:320px}
+.avant-slot.archive-photo{min-height:230px}
+.underground-slot.archive-photo{min-height:220px}
+.fem-slot.archive-photo{min-height:240px}
+.love-slot{border-color:rgba(233,229,220,.3)}
+.credits{padding:35px 7vw;background:#11110f;color:#c9c7bd;border-top:1px solid rgba(233,229,220,.2)}
+.credits h3{font-size:clamp(25px,4vw,48px);letter-spacing:-.06em;text-transform:uppercase;margin:0 0 18px}
+.credits ul{columns:2;column-gap:35px;padding-left:17px;font-size:10px;line-height:1.7}
+.credits a{color:#e9e5dc}
+@media(max-width:700px){.credits ul{columns:1}.fashion-layout .archive-photo{min-height:220px}.fem-slot.archive-photo{min-height:170px}}
+
+
+/* Dense, layered editorial archive */
+.photo-scatter{position:relative;min-height:470px;margin:6vh 0 2vh;isolation:isolate}
+.photo-scatter figure{position:absolute;margin:0;box-shadow:12px 14px 0 rgba(0,0,0,.24);border:7px solid var(--paper);background:#111;overflow:hidden}
+.photo-scatter img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(100%) contrast(1.15)}
+.photo-scatter figcaption{position:absolute;bottom:0;left:0;right:0;padding:22px 9px 8px;background:linear-gradient(transparent,rgba(0,0,0,.9));color:white;font-size:8px;letter-spacing:.1em;text-transform:uppercase}
+.photo-scatter .p1{width:37%;height:76%;left:3%;top:7%;transform:rotate(-7deg);z-index:2}
+.photo-scatter .p2{width:31%;height:62%;left:34%;top:0;transform:rotate(5deg);z-index:3}
+.photo-scatter .p3{width:34%;height:70%;right:2%;top:18%;transform:rotate(-3deg);z-index:1}
+.photo-scatter .p4{width:25%;height:40%;left:18%;bottom:-1%;transform:rotate(8deg);z-index:4}
+.photo-scatter .p5{width:25%;height:42%;right:16%;bottom:-2%;transform:rotate(-8deg);z-index:5}
+.photo-scatter .p6{width:21%;height:38%;right:0;top:-6%;transform:rotate(9deg);z-index:6}
+.photo-scatter .p7{width:22%;height:39%;left:0;bottom:0;transform:rotate(-9deg);z-index:7}
+.photo-scatter .p8{width:28%;height:45%;right:28%;top:37%;transform:rotate(4deg);z-index:8}
+.photo-scatter .p9{width:27%;height:45%;left:38%;bottom:-7%;transform:rotate(-4deg);z-index:9}
+.photo-scatter .p10{width:30%;height:48%;right:3%;bottom:-8%;transform:rotate(6deg);z-index:10}
+.section-copy{max-width:560px;font-family:Georgia,serif;font-size:clamp(17px,2.4vw,25px);line-height:1.25;margin:5vh 0 2vh}
+.section-copy em{color:var(--red)}
+.redfield .section-copy em{color:var(--paper)}
+.underground .section-copy{font-family:Arial,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.04em}
+.femininity-scatter{min-height:530px}
+.love .photo-scatter figure{border-color:#252522}
+@media(max-width:700px){.photo-scatter{min-height:410px;margin-top:5vh}.photo-scatter .p1{width:45%;height:58%;left:1%;top:8%}.photo-scatter .p2{width:40%;height:50%;left:39%;top:0}.photo-scatter .p3{width:45%;height:56%;right:0;top:24%}.photo-scatter .p4{width:36%;height:34%;left:8%;bottom:0}.photo-scatter .p5{width:35%;height:34%;right:6%;bottom:-2%}.photo-scatter .p6{width:28%;height:30%;right:0;top:-6%}.photo-scatter .p7{width:29%;height:32%;left:0;bottom:4%}.photo-scatter .p8{width:34%;height:35%;right:24%;top:37%}.photo-scatter .p9{width:35%;height:32%;left:35%;bottom:-5%}.photo-scatter .p10{width:35%;height:32%;right:0;bottom:-6%}}
+
+
+/* FASHION / real-world collage fragments — source images, not generated */
+.fashion-debris{position:relative;min-height:210px;margin:5vh 0 1vh;display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,34px);isolation:isolate}
+.fashion-debris figure{position:relative;margin:0;box-shadow:10px 12px 0 rgba(0,0,0,.32);overflow:hidden;border:5px solid var(--paper);background:#111}
+.fashion-debris img{display:block;width:100%;height:100%;object-fit:cover}
+.fashion-debris figcaption{position:absolute;left:0;right:0;bottom:0;padding:20px 8px 7px;background:linear-gradient(transparent,rgba(0,0,0,.88));font-size:8px;line-height:1.35;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.debris-torn{width:34%;height:175px;transform:rotate(-5deg)}
+.debris-orb{width:24%;height:165px;transform:rotate(6deg);z-index:2}
+.debris-glass{width:23%;height:150px;transform:rotate(-3deg)}
+.chain-rail{position:absolute;right:-2.2vw;top:-18px;bottom:-18px;width:clamp(32px,5vw,68px);z-index:4;opacity:.82;background-image:url('https://lpc.opengameart.org/sites/default/files/chain.png');background-size:100% auto;background-repeat:repeat-y;background-position:center;filter:grayscale(1) brightness(1.45) contrast(1.2);mix-blend-mode:screen;pointer-events:none}
+@media(max-width:700px){.fashion-debris{min-height:150px;gap:8px;margin:4vh 0}.debris-torn{width:38%;height:130px}.debris-orb{width:30%;height:125px}.debris-glass{width:24%;height:112px}.chain-rail{right:-3vw;width:34px}}
+
+
+/* 002 — Avant-garde: asymmetric constructivist photo composition */
+.avant-collage{position:relative;min-height:640px;margin:6vh 0 0;isolation:isolate}
+.avant-collage figure{position:absolute;margin:0;overflow:hidden;background:#171715;box-shadow:12px 14px 0 rgba(23,23,21,.25);border:7px solid #e9e5dc}
+.avant-collage figure img{display:block;width:100%;height:100%;object-fit:cover}
+.avant-collage figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 10px 9px;background:linear-gradient(transparent,rgba(0,0,0,.9));color:#fff;font-size:8px;letter-spacing:.1em;line-height:1.35}
+.avant-tag{position:absolute;z-index:2;top:8px;left:8px;background:#d52c25;color:#171715;padding:6px 8px;font-size:8px;font-weight:900;letter-spacing:.12em}
+.avant-poster{z-index:3;left:4%;top:0;width:38%;height:82%;transform:rotate(-4deg)}
+.avant-poster img{object-fit:contain!important;background:#171715}
+.avant-house{z-index:2;right:4%;top:7%;width:43%;height:59%;transform:rotate(3deg)}
+.avant-plan{z-index:4;left:34%;bottom:0;width:34%;height:40%;transform:rotate(2deg)}
+.avant-plan img{object-fit:contain!important;background:#e9e5dc}
+.avant-geometry{position:absolute;z-index:1;right:0;bottom:1%;width:44%;height:40%;pointer-events:none}
+.avant-geometry span{position:absolute;width:185px;height:185px;border:18px solid #171715;border-radius:50%;right:2%;top:0}
+.avant-geometry i{position:absolute;width:0;height:0;border-top:125px solid transparent;border-bottom:125px solid transparent;border-left:220px solid #d52c25;left:0;top:10%;transform:rotate(-24deg)}
+.avant-geometry b{position:absolute;right:0;bottom:0;font-size:clamp(10px,1.3vw,16px);letter-spacing:.22em;color:#171715;transform:rotate(-90deg);transform-origin:right bottom}
+.avant-index{position:absolute;left:1%;bottom:3%;font-size:9px;letter-spacing:.18em;line-height:1.7;color:#171715;font-weight:900;transform:rotate(-8deg)}
+.avant-caption{margin:4vh 0 0 auto;max-width:380px;text-align:right;font-size:10px;font-weight:900;letter-spacing:.2em;color:#171715}
+@media(max-width:700px){.avant-collage{min-height:470px;margin-top:5vh}.avant-poster{left:1%;width:49%;height:72%}.avant-house{right:0;width:50%;height:49%;top:10%}.avant-plan{left:28%;width:43%;height:34%;bottom:0}.avant-geometry{width:48%;height:36%;bottom:1%}.avant-geometry span{width:105px;height:105px;border-width:11px}.avant-geometry i{border-top-width:75px;border-bottom-width:75px;border-left-width:135px}.avant-index{font-size:7px}.avant-caption{font-size:8px}}
+
+
+/* FASHION — trois références choisies, crédits et accès aux originaux */
+.fashion-selected{display:grid;grid-template-columns:1.05fr .95fr .95fr;gap:18px;margin:6vh 0 2vh;align-items:stretch}
+.fashion-ref{position:relative;min-height:290px;padding:18px 16px 15px;background:#e9e5dc;color:#171715;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:9px 11px 0 rgba(0,0,0,.28)}
+.fashion-ref:nth-child(2){background:#d52c25;color:#171715;transform:rotate(2deg);margin-top:24px}
+.fashion-ref:nth-child(3){background:#252522;color:#e9e5dc;transform:rotate(-2deg);margin-top:-12px}
+.fashion-ref .ref-no{font-size:10px;letter-spacing:.18em;border-bottom:1px solid currentColor;padding-bottom:9px}
+.fashion-ref h3{font-size:clamp(25px,3.8vw,48px);line-height:.85;letter-spacing:-.08em;text-transform:uppercase;margin:24px 0 10px}
+.fashion-ref p{font-size:10px;line-height:1.5;max-width:230px}
+.fashion-ref a{font-size:9px;letter-spacing:.12em;text-transform:uppercase;text-underline-offset:3px;margin-top:18px}
+.fashion-ref .rights{font-size:8px;letter-spacing:.1em;text-transform:uppercase;border-top:1px solid currentColor;padding-top:9px}
+@media(max-width:700px){.fashion-selected{grid-template-columns:1fr 1fr;gap:12px}.fashion-ref{min-height:235px;padding:13px}.fashion-ref:first-child{grid-column:1/3;min-height:190px}.fashion-ref:nth-child(2),.fashion-ref:nth-child(3){margin-top:0}}
+
+/* 002 — palette harmonisée avec l’identité PR—001 : charbon, ivoire, rouge, béton */
+#avant-garde.redfield{background:#171715;color:#e9e5dc}
+#avant-garde.redfield .kicker{color:#d52c25}
+#avant-garde.redfield .num{color:#8b8982}
+#avant-garde .type-fragment{border-color:rgba(233,229,220,.55);color:#e9e5dc}
+#avant-garde .type-fragment span{color:#d52c25}
+#avant-garde .avant-geometry span{border-color:#e9e5dc}
+#avant-garde .avant-geometry b,#avant-garde .avant-index,#avant-garde .avant-caption{color:#e9e5dc}
+#avant-garde .avant-house{border-color:#d52c25}
+#avant-garde .avant-house img{filter:grayscale(100%) contrast(1.15)}
+#avant-garde .avant-poster{border-color:#e9e5dc}
+#avant-garde .avant-plan{border-color:#8b8982}
+
+
+/* Barbican / Angel — cartouche éditorial */
+.angelle-architecture{display:grid;grid-template-columns:.75fr 1.25fr;gap:28px;align-items:start;margin:5vh 0 6vh;padding:24px 0;border-top:1px solid rgba(233,229,220,.35);border-bottom:1px solid rgba(233,229,220,.35)}
+.angelle-index{font-size:8px;letter-spacing:.2em;color:#a52a27;font-weight:900}
+.angelle-title{grid-column:1;grid-row:2;font-size:clamp(35px,6vw,76px);font-weight:900;line-height:.82;letter-spacing:-.09em}
+.angelle-title span{color:#a52a27}
+.angelle-copy{grid-column:2;grid-row:1 / 3;max-width:570px;font-family:Georgia,serif;font-size:clamp(17px,2.1vw,24px);line-height:1.28;color:#e9e5dc}
+.angelle-copy p{margin:0 0 18px}
+.angelle-copy p:last-child{margin-bottom:0;color:#c9c7bd}
+@media(max-width:700px){.angelle-architecture{grid-template-columns:1fr;gap:16px;margin:4vh 0}.angelle-title{grid-column:1;grid-row:2;font-size:clamp(42px,12vw,66px)}.angelle-copy{grid-column:1;grid-row:3;font-size:18px}}
+
+/* AVANT-GARDE — version éditoriale validée : sources réelles, palette charbon/béton/ivoire */
+.avant-page{background:#171715!important;color:#e9e5dc!important}
+.avant-page .kicker{color:#a52a27!important}
+.avant-page .num{color:#8b8982!important}
+.avant-page .section-copy{color:#c9c7bd}
+.avant-intro{max-width:620px;margin:5vh 0 0 auto}
+.avant-editorial{position:relative;display:grid;grid-template-columns:1.04fr .8fr 1.12fr;grid-template-rows:330px 320px;gap:22px;margin:7vh 0 3vh;align-items:stretch}
+.avant-image{position:relative;margin:0;overflow:hidden;background:#262623;border:6px solid #e9e5dc;box-shadow:10px 12px 0 rgba(0,0,0,.32);min-width:0}
+.avant-image img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(100%) contrast(1.13)}
+.avant-image figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.92));color:#f0ede5;font-size:9px;line-height:1.5;letter-spacing:.08em;text-transform:uppercase}
+.avant-image figcaption strong{font-size:12px;letter-spacing:.13em}
+.avant-image figcaption a{color:#f0ede5;text-underline-offset:3px}
+.avant-tag{position:absolute;z-index:2;left:9px;top:9px;padding:6px 8px;background:#a52a27;color:#f0ede5;font-size:8px;font-weight:900;letter-spacing:.13em}
+.avant-construct{grid-column:1;grid-row:1 / 3;transform:rotate(-1.5deg)}
+.avant-construct img{object-fit:contain;background:#d6d0c3;filter:grayscale(100%) contrast(1.05)}
+.avant-house{grid-column:2 / 4;grid-row:1;transform:rotate(1deg)}
+.avant-house img{object-position:center 42%;filter:grayscale(100%) contrast(1.28) brightness(.82)}
+.avant-mossel{grid-column:2;grid-row:2;transform:rotate(-1deg)}
+.avant-mossel img{object-position:center 45%;filter:contrast(1.16) saturate(.72) brightness(.84)}
+.avant-folklore{grid-column:3;grid-row:2;transform:rotate(1.3deg)}
+.avant-folklore img{object-position:center 38%;filter:grayscale(100%) contrast(1.18)}
+.avant-type{position:absolute;z-index:4;left:27%;top:38%;width:30%;padding:13px 15px;background:#a52a27;color:#171715;transform:rotate(-3deg);box-shadow:7px 8px 0 rgba(0,0,0,.35)}
+.avant-cyr{display:block;font-size:clamp(21px,3.2vw,43px);font-weight:900;line-height:.82;letter-spacing:-.08em}
+.avant-type p{font-size:9px;font-weight:900;letter-spacing:.13em;line-height:1.4;margin:13px 0 0}
+.avant-type .avant-type-small{font-size:8px;font-weight:500;letter-spacing:.08em}
+.avant-code{display:block;margin-top:12px;border-top:1px solid rgba(23,23,21,.55);padding-top:7px;font-size:8px;letter-spacing:.15em}
+.avant-note{grid-column:1 / 4;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:15px 0;border-top:1px solid rgba(233,229,220,.3);border-bottom:1px solid rgba(233,229,220,.3);font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+.avant-note span{color:#a52a27;font-weight:900;white-space:nowrap}
+.avant-note p{max-width:430px;margin:0;color:#c9c7bd;line-height:1.6;letter-spacing:.06em}
+.avant-footerline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:8px;letter-spacing:.18em;color:#8b8982}
+@media(max-width:700px){
+ .avant-intro{margin:4vh 0 0}
+ .avant-editorial{grid-template-columns:1fr 1fr;grid-template-rows:300px 220px 240px;gap:13px;margin-top:5vh}
+ .avant-construct{grid-column:1;grid-row:1 / 3}
+ .avant-house{grid-column:2;grid-row:1}
+ .avant-mossel{grid-column:2;grid-row:2}
+ .avant-folklore{grid-column:1 / 3;grid-row:3}
+ .avant-type{left:28%;top:42%;width:44%;padding:10px;transform:rotate(-2deg)}
+ .avant-cyr{font-size:25px}
+ .avant-type p{font-size:8px;margin-top:8px}
+ .avant-type .avant-type-small{font-size:7px}
+ .avant-note{grid-column:1 / 3;display:block}
+ .avant-note p{margin-top:9px}
+ .avant-image{border-width:4px}
+ .avant-image figcaption{font-size:7px;padding:28px 8px 8px}
+ .avant-image figcaption strong{font-size:9px}
+ .avant-tag{font-size:7px;left:6px;top:6px;padding:5px}
+}
+
+
+/* 003 — UNDERGROUND / moodboard PR—001 */
+#underground.underground{background:#171817;color:#e8e2d8;padding:clamp(62px,9vh,112px) 6vw 85px;min-height:100svh}
+#underground .kicker{color:#9a7778}
+#underground .heading{align-items:flex-end}
+#underground h2{font-size:clamp(66px,15vw,190px);line-height:.72;letter-spacing:-.105em;color:#e8e2d8}
+#underground h2 span{color:#762f3d}
+#underground .num{color:#8f969b}
+.ug-topline{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:28px 0 0;padding:12px 0;border-top:1px solid #565b5c;border-bottom:1px solid #565b5c;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#aab0b1}
+.ug-slogan{font-size:clamp(13px,2vw,20px);font-weight:900;letter-spacing:.17em;margin:28px 0 0;color:#a9b5c0}
+.ug-board{position:relative;display:grid;grid-template-columns:1.05fr .92fr 1.03fr;grid-template-rows:230px 250px 170px;gap:18px;margin:6vh 0 0;isolation:isolate}
+.ug-piece{position:relative;min-width:0;overflow:hidden;background:#222523;border:1px solid #596064;box-shadow:9px 11px 0 rgba(0,0,0,.25)}
+.ug-piece img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.58) contrast(1.06)}
+.ug-piece figcaption{position:absolute;left:0;right:0;bottom:0;padding:35px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.9));font-size:9px;line-height:1.45;letter-spacing:.08em;text-transform:uppercase;color:#f0ece4}
+.ug-piece figcaption strong{display:block;font-size:11px;letter-spacing:.13em;margin-bottom:4px}
+.ug-piece a{color:inherit;text-underline-offset:3px}
+.ug-redon{grid-column:1;grid-row:1 / 3;transform:rotate(-2deg);z-index:2}
+.ug-redon img{object-position:center}
+.ug-quote{grid-column:2 / 4;grid-row:1;background:#d8d1c5;color:#1b1b19;padding:clamp(18px,3vw,34px);display:flex;flex-direction:column;justify-content:space-between;transform:rotate(1deg);z-index:3}
+.ug-quote .quote-mark{font:clamp(35px,6vw,76px) Georgia,serif;color:#762f3d;line-height:.6}
+.ug-quote p{font:clamp(17px,2.4vw,27px)/1.2 Georgia,serif;max-width:570px;margin:12px 0}
+.ug-quote small{font-size:8px;letter-spacing:.18em;text-transform:uppercase}
+.ug-safonkin{grid-column:2;grid-row:2;background:#242522;transform:rotate(-1deg);padding:19px;display:flex;flex-direction:column;justify-content:space-between}
+.ug-bilibin{grid-column:3;grid-row:2 / 4;transform:rotate(2deg);z-index:2}
+.ug-safonkin .ug-number,.ug-bilibin .ug-number,.ug-chagall .ug-number{font-size:9px;letter-spacing:.16em;color:#a9b5c0}
+.ug-safonkin h3,.ug-chagall h3{font-size:clamp(25px,4vw,45px);line-height:.9;letter-spacing:-.07em;margin:15px 0;text-transform:uppercase}
+.ug-safonkin p,.ug-chagall p{font:14px/1.35 Georgia,serif;color:#c9c7bd;margin:0 0 15px}
+.ug-safonkin a,.ug-chagall a{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#e7d9c8;text-underline-offset:4px}
+.ug-chagall{grid-column:1 / 3;grid-row:3;background:#252b30;transform:rotate(1deg);padding:20px 24px;display:flex;flex-direction:column;justify-content:space-between}
+.ug-bilibin img{object-position:center 40%}
+.ug-tags{display:flex;flex-wrap:wrap;gap:9px;margin:45px 0 0;max-width:850px}
+.ug-tags span{font-size:9px;letter-spacing:.13em;text-transform:uppercase;padding:8px 10px;border:1px solid #666d70;color:#c8c6c0;transform:rotate(var(--r,0deg))}
+.ug-tags span:nth-child(3n){--r:-2deg;color:#c18c91}
+.ug-tags span:nth-child(3n+1){--r:1deg}
+.ug-lower{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:7vh 0 0;padding-top:22px;border-top:1px solid #565b5c}
+.ug-nana{display:flex;flex-direction:column;justify-content:center;min-height:145px;border-left:3px solid #762f3d;padding:12px 22px}
+.ug-nana small{font-size:8px;letter-spacing:.18em;color:#9da6ab}
+.ug-nana strong{font-size:clamp(30px,5vw,58px);letter-spacing:-.07em;line-height:.9;margin-top:12px}
+.ug-nana-link{display:inline-block;width:max-content;max-width:100%;margin-top:12px;color:inherit;font-size:10px;letter-spacing:.08em;text-decoration:underline;text-underline-offset:4px}
+.ug-credits{font-size:9px;line-height:1.8;color:#aeb2b0}
+.ug-credits strong{display:block;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#e8e2d8;margin-bottom:7px}
+.ug-credits a{color:#d7c8b9;text-underline-offset:3px}
+.ug-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:48px;padding-top:12px;border-top:1px solid #565b5c;color:#8f969b;font-size:8px;letter-spacing:.17em;text-transform:uppercase}
+@media(max-width:700px){
+ #underground.underground{padding:72px 5vw}
+ #underground h2{font-size:clamp(62px,18vw,112px)}
+ .ug-board{grid-template-columns:1fr 1fr;grid-template-rows:260px 220px 210px 180px;gap:12px;margin-top:5vh}
+ .ug-redon{grid-column:1;grid-row:1 / 3}
+ .ug-quote{grid-column:2;grid-row:1;padding:15px}
+ .ug-quote p{font-size:17px}
+ .ug-safonkin{grid-column:2;grid-row:2;padding:14px}
+ .ug-bilibin{grid-column:1 / 3;grid-row:3}
+ .ug-chagall{grid-column:1 / 3;grid-row:4;padding:16px}
+ .ug-lower{grid-template-columns:1fr;gap:18px}
+ .ug-tags{gap:7px;margin-top:32px}
+ .ug-tags span{font-size:8px}
+}
+
+
+
+/* 04 — FEMININITY / vêtements, identité et liberté */
+.femininity-page{background:#d6d3ca;color:#171715}
+.femininity-page .kicker{color:#8f211d}
+.femininity-page .num{color:#5d5a54}
+.fem-opening{max-width:760px;margin:7vh 0 0 13vw;font-family:Georgia,serif;font-size:clamp(18px,2.4vw,27px);line-height:1.28}
+.fem-opening p{margin:0 0 22px}
+.fem-opening strong{font-family:Arial,Helvetica,sans-serif;font-size:.88em;line-height:1.35}
+.fem-statement{position:relative;margin:8vh 0 6vh;padding:clamp(25px,5vw,65px);background:#171715;color:#e9e5dc;overflow:hidden}
+.fem-statement:after{content:"♀";position:absolute;right:4vw;top:-.28em;font-size:clamp(180px,30vw,390px);line-height:1;color:rgba(213,44,37,.22);font-weight:900}
+.fem-statement-index,.fem-statement-mark{position:relative;z-index:1;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#aaa69d}
+.fem-statement h3{position:relative;z-index:1;margin:7vh 0;font-size:clamp(35px,7.3vw,94px);line-height:.88;letter-spacing:-.085em}
+.fem-statement h3 em{font-style:normal;color:#d52c25}
+.fem-statement-mark{display:block;text-align:right}
+.fem-figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start;margin:7vh 0}
+.fem-figure{background:#eeeae1;color:#171715;box-shadow:9px 11px 0 rgba(0,0,0,.2);min-width:0}
+.fem-figure:nth-child(2){margin-top:42px;transform:rotate(1.2deg)}
+.fem-figure:nth-child(3){margin-top:12px;transform:rotate(-1.3deg)}
+.fem-photo{height:clamp(230px,32vw,420px);position:relative;overflow:hidden;background:#171715}
+.fem-photo img{width:100%;height:100%;display:block;object-fit:cover;filter:grayscale(100%) contrast(1.12)}
+.fem-westwood .fem-photo img{object-position:center 25%}
+.fem-cahun .fem-photo img{object-position:center 28%}
+.fem-nana .fem-photo img{object-position:center 25%}
+.fem-photo-tag{position:absolute;left:9px;top:9px;background:#d52c25;color:#171715;padding:7px 8px;font-size:8px;font-weight:900;letter-spacing:.12em}
+.fem-figure-copy{padding:16px 17px 19px}
+.fem-figure-top{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(23,23,21,.35);padding-bottom:9px;font-size:8px;letter-spacing:.12em}
+.fem-figure h3{font-size:clamp(29px,4vw,51px);line-height:.82;letter-spacing:-.09em;margin:23px 0 15px}
+.fem-figure p{font-size:11px;line-height:1.55}
+.fem-figure .fem-role{font-family:Georgia,serif;font-size:16px;line-height:1.2;border-left:3px solid #d52c25;padding-left:10px;margin:20px 0}
+.fem-figure a{display:inline-block;margin:7px 0 12px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;text-underline-offset:3px}
+.fem-credit{display:block;font-size:8px;line-height:1.45;color:#65625b}
+.fem-ending{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-top:1px solid rgba(23,23,21,.45);padding-top:16px;margin-top:8vh;font-size:9px;letter-spacing:.13em;text-transform:uppercase}
+.fem-ending p{max-width:290px;font:italic 18px/1.2 Georgia,serif;letter-spacing:0;text-transform:none;margin:0}
+@media(max-width:700px){.fem-opening{margin:6vh 0 0;font-size:19px}.fem-statement{margin:6vh 0;padding:24px 18px}.fem-statement h3{font-size:clamp(32px,9vw,54px);margin:6vh 0}.fem-figures{grid-template-columns:1fr;gap:30px;margin:6vh 0}.fem-figure:nth-child(2),.fem-figure:nth-child(3){margin-top:0;transform:none}.fem-photo{height:340px}.fem-figure-copy{padding:17px 18px 20px}.fem-figure h3{font-size:48px}.fem-ending{display:block}.fem-ending p{margin:18px 0;font-size:17px}}
+
+
+/* 005 — LOVE / MELANCHOLY: charcoal, burgundy, aged paper, metal and slate */
+.love-melancholy{background:#171719;color:#d0c2a8;min-height:110svh;padding-bottom:7vh}
+.love-melancholy .kicker{color:#77777b}
+.love-melancholy h2{color:#641e2b}
+.love-melancholy h2 .love-subtitle{display:block;margin-top:18px;font-size:clamp(18px,3.4vw,42px);line-height:1.05;letter-spacing:.14em;color:#d0c2a8}
+.love-melancholy .num{color:#77777b}
+.love-layout{display:grid;grid-template-columns:.78fr 1.22fr;gap:5vw;align-items:center;margin-top:8vh}
+.love-letter{position:relative;background:#d0c2a8;color:#171719;padding:clamp(22px,3vw,42px);max-width:430px;transform:rotate(-2deg);box-shadow:12px 14px 0 rgba(0,0,0,.32)}
+.love-overline,.love-signature{display:block;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:#77777b}
+.love-letter h3{font:italic  clamp(38px,6vw,74px)/.95 Georgia,serif;letter-spacing:-.06em;margin:42px 0 24px;color:#641e2b}
+.love-letter h3 span{color:#394451}
+.love-letter p{font:clamp(14px,1.3vw,17px)/1.55 Georgia,serif;margin:0 0 15px;max-width:330px}
+.love-signature{border-top:1px solid rgba(23,23,25,.28);padding-top:12px;margin-top:28px;color:#394451}
+.love-archive{position:relative;min-height:590px}
+.love-photo{position:absolute;margin:0;overflow:hidden;background:#171719;border:8px solid #d0c2a8;box-shadow:13px 15px 0 rgba(0,0,0,.35)}
+.love-photo img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(100%) sepia(18%) contrast(1.08)}
+.love-photo-main{left:2%;top:3%;width:48%;height:78%;transform:rotate(-5deg);z-index:2}
+.love-photo-secondary{right:4%;top:14%;width:45%;height:65%;transform:rotate(4deg);z-index:3}
+.love-photo-secondary img{object-position:center center}
+.love-photo-tag{position:absolute;z-index:2;top:9px;left:9px;padding:6px 8px;background:#641e2b;color:#d0c2a8;font-size:8px;letter-spacing:.15em}
+.love-photo figcaption{position:absolute;bottom:0;left:0;right:0;padding:30px 10px 10px;background:linear-gradient(transparent,rgba(23,23,25,.94));color:#d0c2a8;font-size:8px;line-height:1.45;letter-spacing:.08em;text-transform:uppercase}
+.love-photo figcaption strong{color:#fff}
+.love-archive-note{position:absolute;right:0;bottom:0;z-index:4;width:43%;padding:16px 18px;background:#394451;color:#d0c2a8;text-decoration:none;transform:rotate(-3deg);box-shadow:8px 10px 0 rgba(0,0,0,.3)}
+.love-archive-note span,.love-archive-note small,.love-archive-note em{display:block;font-size:8px;letter-spacing:.13em;line-height:1.5;text-transform:uppercase}
+.love-archive-note strong{display:block;font:italic 23px/1 Georgia,serif;margin:17px 0 9px}
+.love-archive-note em{font-style:normal;color:#d0c2a8;margin-top:15px;text-decoration:underline;text-underline-offset:3px}
+.love-endline{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid rgba(119,119,123,.45);padding-top:14px;margin-top:5vh;color:#77777b;font-size:8px;letter-spacing:.17em}
+@media(max-width:700px){
+ .love-layout{grid-template-columns:1fr;gap:5vh;margin-top:6vh}
+ .love-letter{margin-left:4vw;max-width:88%;padding:22px;transform:rotate(-1.5deg)}
+ .love-letter h3{margin:28px 0 18px}
+ .love-archive{min-height:470px;margin-top:1vh}
+ .love-photo-main{left:1%;top:5%;width:53%;height:70%}
+ .love-photo-secondary{right:1%;top:15%;width:49%;height:58%}
+ .love-archive-note{right:0;bottom:0;width:54%;padding:12px}
+ .love-archive-note strong{font-size:19px;margin:12px 0 7px}
+ .love-endline{font-size:7px;margin-top:4vh}
+}
+
+
+/* Image viewer — ouverture des photographies avec leur légende et leurs sources */
+figure img{cursor:zoom-in}
+#image-viewer{width:min(94vw,1100px);max-width:1100px;max-height:92svh;padding:16px;border:1px solid #777;background:#171715;color:#e9e5dc;box-shadow:0 20px 80px #000}
+#image-viewer::backdrop{background:rgba(0,0,0,.88);backdrop-filter:blur(5px)}
+#image-viewer .viewer-close{display:block;margin:0 0 12px auto;padding:10px 14px;border:1px solid #777;background:transparent;color:#e9e5dc;font:inherit;font-size:10px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+#image-viewer .viewer-image{display:block;max-width:100%;max-height:72svh;width:auto;height:auto;margin:0 auto;object-fit:contain}
+#image-viewer .viewer-caption{max-width:850px;margin:14px auto 2px;font-size:10px;line-height:1.55;letter-spacing:.06em;color:#d0c2a8}
+#image-viewer .viewer-caption a{color:inherit;text-underline-offset:3px}
+@media(max-width:700px){#image-viewer{width:96vw;padding:10px}#image-viewer .viewer-image{max-height:72svh}#image-viewer .viewer-caption{font-size:9px}}
+
+
+/* LOVE archive: four real photographs, no link-only card */
+.love-archive{min-height:690px}
+.love-photo-main{left:1%;top:2%;width:43%;height:53%;transform:rotate(-5deg);z-index:2}
+.love-photo-secondary{right:1%;top:4%;width:43%;height:50%;transform:rotate(4deg);z-index:3}
+.love-photo-third{left:9%;bottom:1%;width:43%;height:48%;transform:rotate(2deg);z-index:4}
+.love-photo-fourth{right:2%;bottom:0;width:42%;height:47%;transform:rotate(-3deg);z-index:5}
+@media(max-width:700px){
+ .love-archive{min-height:650px}
+ .love-photo-main{left:0;top:3%;width:52%;height:43%}
+ .love-photo-secondary{right:0;top:8%;width:48%;height:42%}
+ .love-photo-third{left:2%;bottom:2%;width:49%;height:42%}
+ .love-photo-fourth{right:0;bottom:0;width:47%;height:40%}
+}
+</style>
+</head>
+<body>
+<header class="top"><a href="#accueil"><strong>PR—001</strong> / Poupée russe</a><span>Archive vivante · édition 01</span></header>
+<nav aria-label="Navigation principale">
+<a href="#fashion">001 / Fashion</a><a href="#avant-garde">002 / Avant-garde</a><a href="#underground">003 / Underground</a><a href="#femininity">004 / Femininity</a><a href="#love">005 / Love / Melancholy</a>
+</nav>
+<main>
+<section class="hero" id="accueil">
+<p class="micro">Dossier 001 / index visuel / archive photographique</p>
+<div class="stamp">PR<br>—001</div>
+<h1>POUPÉE<span>RUSSE</span></h1>
+<div class="hero-collage" aria-label="Emplacements prévus pour les photographies d'archives">
+  <figure class="image-slot slot-a archive-photo"><span class="tag">001 / CC BY-NC 4.0</span><img src="https://collections.londonmuseum.net/download/338/348/download_HG3009_05.jpg" alt="Deux punks à un festival de musique à Hyde Park, Londres, 1980, photographie de Henry Grant"><figcaption>Hyde Park, Londres / 1980 · Henry Grant</figcaption></figure>
+  <figure class="image-slot slot-b archive-photo"><span class="tag">002 / CC BY-SA 2.0</span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Punk_girl.jpg" alt="Portrait punk contemporain, photographie de Charlie Llewellin, 2010"><figcaption>Punk girl / 2010 · Charlie Llewellin</figcaption></figure>
+  <figure class="image-slot slot-c archive-photo"><span class="tag">003 / CC0</span><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Albi-cathedral-choir-screen-gothic-sculpture.jpg" alt="Jubé gothique de la cathédrale Sainte-Cécile d’Albi, photographie de Marc-Julien-Photography, 2025"><figcaption>Jubé gothique / Cathédrale Sainte-Cécile, Albi / Marc-Julien-Photography / CC0 1.0</figcaption></figure>
+</div>
+<div class="hero-note">Fragments d'archives / portraits / affiches / pierre / architecture</div>
+<div class="hero-index">INDEX / 001—005 / NAVIGATION ↓</div>
+</section>
+<div class="ticker"><span>FASHION — FORM — NOISE — IMAGE — LOVE — CONSTRUCT / DECONSTRUCT —&nbsp;</span><span>FASHION — FORM — NOISE — IMAGE — LOVE — CONSTRUCT / DECONSTRUCT —&nbsp;</span></div>
+<section id="fashion">
+<p class="kicker">01 / silhouettes · textile · attitude</p>
+<div class="heading"><h2>FASHION<span style="color:var(--red)">.</span></h2><span class="num">01—05</span></div>
+<p class="section-copy">Silhouettes construites, lignes cassées, volumes inattendus : la mode devient une façon de prendre sa place dans l’image.</p>
+<div class="fashion-selected" aria-label="Les trois références sélectionnées pour Fashion">
+  <article class="fashion-ref">
+    <div class="ref-no">01 / SEDITIONARIES · 1977</div>
+    <div><h3>THE<br>SHOP<br>THAT<br>SHOOK IT</h3><p>Vivienne Westwood & Malcolm McLaren — la première période punk, les vêtements imprimés, la boutique et l’attitude.</p></div>
+    <div><div class="rights">Référence de collection · droits à confirmer pour toute reproduction</div><a href="https://museedestissus.fr/media/VW_Cartels_detailles.pdf#page=4" target="_blank" rel="noopener noreferrer">Voir la référence Seditionaries ↗</a></div>
+  </article>
+  <article class="fashion-ref">
+    <div class="ref-no">06 / DESIGNERS · 1981</div>
+    <div><h3>WESTWOOD<br>×<br>McLAREN</h3><p>Portrait de Vivienne Westwood et Malcolm McLaren à leur défilé, Olympia, 22 octobre 1981. Photo : Brendan Monks / Mirrorpix.</p></div>
+    <div><div class="rights">Getty Images · licence Rights-managed · non intégrée sans licence</div><a href="https://www.gettyimages.co.uk/detail/news-photo/vivienne-westwood-and-malcolm-mclaren-at-her-fashion-show-news-photo/637774396" target="_blank" rel="noopener noreferrer">Voir la photo originale ↗</a></div>
+  </article>
+  <article class="fashion-ref">
+    <div class="ref-no">09 / GOTH GIRLS · LONDON · 1980s</div>
+    <div><h3>GOTH<br>GIRLS</h3><p>Deux jeunes femmes dans la scène gothique londonienne du début des années 1980. Photo : Erica Echenberg / Redferns.</p></div>
+    <div><div class="rights">Getty Images · licence Rights-managed · non intégrée sans licence</div><a href="https://www.gettyimages.co.uk/detail/news-photo/two-young-women-wearing-goth-fashions-and-make-up-london-news-photo/540143524" target="_blank" rel="noopener noreferrer">Voir la photo originale ↗</a></div>
+  </article>
+</div>
+
+<div class="fashion-debris" aria-label="Fragments photographiques et textures d'archive">
+  <span class="chain-rail" aria-hidden="true"></span>
+  <figure class="debris-torn"><img src="https://upload.wikimedia.org/wikipedia/commons/e/ee/Torn_Ripped_Wrinkled_Damaged_Paper_Free_High_Resolution_Texture_Creative_Commons_%288077074905%29.jpg" alt="Photographie d'une feuille de papier froissée et déchirée, Pink Sherbet Photography"><figcaption>Paper fragment / Pink Sherbet Photography / CC BY 2.0</figcaption></figure>
+  <figure class="debris-orb"><img src="https://upload.wikimedia.org/wikipedia/commons/5/58/Vivienne_Westwood_Shop_with_Orb_logo_above_brand_name_in_typical_letters.jpg" alt="Photographie de l'enseigne Vivienne Westwood avec son orb à Cardiff, Seth Whales"><figcaption>Vivienne Westwood Orb / Cardiff / Seth Whales / CC BY-SA 3.0</figcaption></figure>
+  <figure class="debris-glass"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Bordures_d%C3%A9coratives.jpg" alt="Détails d'ornements de vitraux gothiques des XIIIe et XIVe siècles"><figcaption>Gothic glass details / Strasbourg / domaine public</figcaption></figure>
+</div>
+
+<a class="source" href="https://www.vam.ac.uk/info/collection-selection-boxes-fashion-photography-1910-present" target="_blank" rel="noopener noreferrer">V&A / Fashion photography archive ↗</a>
+</section>
+<section class="avant-page" id="avant-garde">
+<p class="kicker">02 / construction · photomontage · folklore · espace expérimental</p>
+<div class="heading"><h2>AVANT-<br>GARDE<span style="color:var(--paper)">!</span></h2><span class="num">02—05</span></div>
+<p class="section-copy avant-intro">Une archive de formes et de signes : l’avant-garde soviétique, l’architecture monumentale et les récits populaires slaves se rencontrent dans une même matière visuelle.</p>
+
+<div class="avant-editorial">
+  <figure class="avant-image avant-construct">
+    <span class="avant-tag">01 / CONSTRUCTIVISME · 1929</span>
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/1929.%20Обложка%20журнала%20«Строительство%20Москвы»%20№5.jpg" alt="Couverture de la revue Stroitelstvo Moskvy, mai 1929, composition constructiviste d’El Lissitzky">
+    <figcaption><strong>EL LISSITZKY</strong><br>Stroitel’stvo Moskvy · couverture, mai 1929<br><a href="https://commons.wikimedia.org/wiki/Category:Magazine_illustrations_by_El_Lissitzky" target="_blank" rel="noopener noreferrer">Archive des couvertures ↗</a></figcaption>
+  </figure>
+
+  <div class="avant-type">
+    <span class="avant-cyr">СТРОИТЕЛЬСТВО<br>МОСКВЫ</span>
+    <p>FORME / FONCTION / MOUVEMENT</p>
+    <p class="avant-type-small">LE PLAN DEVIENT IMAGE<br>CONSTRUIRE — DÉCOUPER — DÉPLACER</p>
+    <span class="avant-code">PR—001 / 02</span>
+  </div>
+
+  <figure class="avant-image avant-house">
+    <span class="avant-tag">02 / LONDRES · CC BY 2.0</span>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/The_Barbican.jpg" alt="Photographie noir et blanc du Barbican Centre : façade monumentale et lignes horizontales de béton, Rich, 7 mars 2009">
+    <figcaption><strong>THE BARBICAN</strong><br>Londres · Rich · 7 mars 2009 · CC BY 2.0<br><a href="https://commons.wikimedia.org/wiki/File:The_Barbican.jpg" target="_blank" rel="noopener noreferrer">Voir la photographie originale et la licence ↗</a></figcaption>
+  </figure>
+
+  <figure class="avant-image avant-mossel">
+    <span class="avant-tag">03 / MOSCOU · CC BY-SA 3.0</span>
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mosselprom_building.jpg" alt="Bâtiment Mosselprom à Moscou, photographie du soir d’Andrey Kryuchenko">
+    <figcaption><strong>МОССЕЛЬПРОМ</strong><br>Mosselprom, Moscou · Andrey Kryuchenko · pose longue, 2013<br><a href="https://commons.wikimedia.org/wiki/File:Mosselprom_building.jpg" target="_blank" rel="noopener noreferrer">Voir la source et la licence ↗</a></figcaption>
+  </figure>
+
+  <figure class="avant-image avant-folklore">
+    <span class="avant-tag">04 / FOLKLORE · 1889 · DOMAINE PUBLIC</span>
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Morozko%20by%20N.Karazin%20%281889%29.jpg" alt="Gravure de Morozko par Nikolay Karazin, publiée en 1889">
+    <figcaption><strong>NIKOLAY KARAZIN</strong><br>Morozko · illustration de conte, 1889<br><a href="https://commons.wikimedia.org/wiki/File:Morozko_by_N.Karazin_(1889).jpg" target="_blank" rel="noopener noreferrer">Voir l’original et le statut des droits ↗</a></figcaption>
+  </figure>
+
+  <div class="avant-note">
+    <span>ЧЕТЫРЕ ИСТОЧНИКА / QUATRE SOURCES</span>
+    <p>Affiche imprimée, architecture brutaliste, façade moscovite, gravure populaire. Une même palette : charbon, gris minéral, ivoire et rouge sombre. La photographie du Barbican apporte une géométrie monumentale à cette archive.</p>
+  </div>
+</div>
+
+
+<article class="angelle-architecture" aria-label="Texte dédié à Angel, inspiré par l'architecture du Barbican">
+  <div class="angelle-index">ARCHIVE PERSONNELLE / ANGEL</div>
+  <div class="angelle-title">MONUMENTAL<br>PROPORTIONS<span>.</span></div>
+  <div class="angelle-copy">
+    <p>L'alignement de ses poutres, la précision de ses angles, l'équilibre de ses proportions. Chaque ligne semble avoir été pensée pour trouver sa place dans un ensemble monumental.</p>
+    <p>Une architecture aussi imposante que la beauté qu'elle cherche à représenter.</p>
+  </div>
+</article>
+
+<div class="avant-footerline">
+  <span>АРХИТЕКТУРА / ГРАФИКА / СКАЗКА</span>
+  <span>IMAGE · ESPACE · MÉMOIRE</span>
+</div>
+</section>
+<section class="underground" id="underground">
+<p class="kicker">03 / fragments d’une personnalité · archive personnelle</p>
+<div class="heading"><h2>UNDER<span>GROUND.</span></h2><span class="num">03—05</span></div>
+<div class="ug-topline"><span>PERSONAL ARCHIVE / PR—001</span><span>IMAGES · MÉMOIRE · CONTRADICTIONS</span></div>
+<p class="ug-slogan">NOT EVERYTHING IS WHAT IT SEEMS.</p>
+
+<div class="ug-board" aria-label="Moodboard Underground — œuvres et références sélectionnées">
+  <figure class="ug-piece ug-redon">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Redon_crying-spider.jpg" alt="Odilon Redon, L’Araignée qui pleure, dessin au fusain de 1881">
+    <figcaption><strong>06 — ODILON REDON</strong><i>L’Araignée qui pleure</i> · 1881<br>Même ce qui paraît monstrueux peut être sensible.<br><a href="https://commons.wikimedia.org/wiki/File:Redon_crying-spider.jpg" target="_blank" rel="noopener noreferrer">Œuvre & source ↗</a></figcaption>
+  </figure>
+
+  <div class="ug-piece ug-quote">
+    <span class="quote-mark">“</span>
+    <p>Entre les choses qui font mal et celles qui rendent heureuse, il existe tout un monde. Un monde étrange, parfois sombre, parfois magnifique. Et c’est peut-être là que se trouve la vraie personnalité.</p>
+    <small>Fragments of a personality.</small>
+  </div>
+
+  <article class="ug-piece ug-safonkin">
+    <span class="ug-number">07 — VIKTOR SAFONKIN / 2022</span>
+    <div><h3>AMNÉSIE</h3><p>Certaines histoires ne disparaissent jamais complètement.</p></div>
+    <a href="https://viktorsafonkin.github.io/fr/" target="_blank" rel="noopener noreferrer">Voir l’œuvre sur le site de l’artiste ↗</a>
+  </article>
+
+  <figure class="ug-piece ug-bilibin">
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bilibin._Baba_Yaga.jpg" alt="Ivan Bilibin, illustration de Baba Yaga pour Vassilissa la Belle, vers 1900">
+    <figcaption><strong>08 — IVAN BILIBIN</strong>Baba Yaga · illustration de conte, vers 1900<br>Il y a de la magie dans les choses que les autres trouvent inquiétantes.<br><a href="https://commons.wikimedia.org/wiki/File:Bilibin._Baba_Yaga.jpg" target="_blank" rel="noopener noreferrer">Œuvre & source ↗</a></figcaption>
+  </figure>
+
+  <article class="ug-piece ug-chagall">
+    <span class="ug-number">09 — MARC CHAGALL / 1918</span>
+    <div><h3>AU-DESSUS DE LA VILLE</h3><p>Au milieu du désordre, il existe encore quelqu’un avec qui le monde paraît plus léger.</p></div>
+    <a href="https://www.marcchagall.net/over-the-town.jsp" target="_blank" rel="noopener noreferrer">Voir la référence et l’œuvre ↗</a>
+  </article>
+</div>
+
+<div class="ug-tags" aria-label="Mots-clés du moodboard">
+  <span>СТРАННОСТЬ</span><span>MEMORIES</span><span>NO TRUST</span><span>любовь</span><span>AFTER DARK</span><span>DREAMING</span><span>НЕЖНОСТЬ</span><span>OUTSIDER</span><span>MYSTERY</span>
+</div>
+
+<div class="ug-lower">
+  <div class="ug-nana"><small>10 — REFERENCE / FASHION & CULTURE</small><strong>NANA / THE OUTSIDER</strong><a class="ug-nana-link" href="https://www.ntv.co.jp/english/pc/2011/02/nana.html" target="_blank" rel="noopener noreferrer">Voir la série officielle ↗</a><a class="ug-nana-link" href="https://www.viz.com/nana" target="_blank" rel="noopener noreferrer">Voir le manga ↗</a></div>
+  <div class="ug-credits">
+    <strong>REFERENCE NOTES / SOURCES</strong>
+    06 · Odilon Redon, <i>L’Araignée qui pleure</i>, 1881 — reproduction via Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Redon_crying-spider.jpg" target="_blank" rel="noopener noreferrer">Fiche de l’œuvre ↗</a><br>
+    07 · Viktor Safonkin, <i>Amnésie</i>, huile sur toile, 80 × 65 cm, 2022 — site officiel de l’artiste. <a href="https://viktorsafonkin.github.io/fr/" target="_blank" rel="noopener noreferrer">Galerie officielle ↗</a><br>
+    08 · Ivan Bilibin, illustration de Baba Yaga pour <i>Vassilissa la Belle</i>, vers 1900 — Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Bilibin._Baba_Yaga.jpg" target="_blank" rel="noopener noreferrer">Fiche et informations de réutilisation ↗</a><br>
+    09 · Marc Chagall, <i>Au-dessus de la ville</i>, 1918 — reproduction consultable via la référence liée ; image non intégrée à cette page. <a href="https://www.marcchagall.net/over-the-town.jsp" target="_blank" rel="noopener noreferrer">Voir la référence ↗</a><br>
+    10 · NANA / THE OUTSIDER — référence textuelle uniquement, sans visuel intégré (droits protégés). <a href="https://www.ntv.co.jp/english/pc/2011/02/nana.html" target="_blank" rel="noopener noreferrer">Série officielle ↗</a> · <a href="https://www.viz.com/nana" target="_blank" rel="noopener noreferrer">Édition manga ↗</a>.
+  </div>
+</div>
+<div class="ug-footer"><span>— UNDERGROUND / PERSONAL ARCHIVE</span><span>PR—001 · 03 / 05</span></div>
+</section>
+<section class="femininity-page" id="femininity">
+<p class="kicker">04 / identité · vêtements · liberté</p>
+<div class="heading"><h2>FEMININITY<span style="color:var(--red)">.</span></h2><span class="num">04—05</span></div>
+
+<div class="fem-opening">
+  <p>La féminité n'est pas une tenue, une attitude ou une manière de se comporter. Une femme n'a pas à être douce, discrète, élégante, séduisante ou même féminine selon les critères des autres. Elle peut choisir ses vêtements, son apparence, son identité et sa manière d'exister.</p>
+  <p><strong>Le vêtement devient alors un moyen de reprendre le contrôle de son image.</strong> Pas pour remplacer un cliché par un autre, mais pour refuser qu'on décide à sa place de ce qu'une femme doit être.</p>
+</div>
+
+<div class="fem-statement">
+  <span class="fem-statement-index">IMAGE / IDENTITY / SELF-DEFINITION</span>
+  <h3>A WOMAN DOESN'T<br>HAVE TO FIT THE IMAGE.<br><em>SHE CAN CHANGE IT.</em></h3>
+  <span class="fem-statement-mark">PR—001 / 04</span>
+</div>
+
+<div class="fem-figures" aria-label="Trois figures autour de la liberté vestimentaire et de l'identité">
+  <article class="fem-figure fem-westwood">
+    <div class="fem-photo">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Vivienne_Westwood_by_Mattia_Passeri.jpg" alt="Portrait photographique de Vivienne Westwood par Mattia Passeri, 2008">
+      <span class="fem-photo-tag">01 / FASHION AS PROVOCATION</span>
+    </div>
+    <div class="fem-figure-copy">
+      <div class="fem-figure-top"><span>01</span><span>1941—2022 / DESIGNER</span></div>
+      <h3>VIVIENNE<br>WESTWOOD</h3>
+      <p>Vivienne Westwood détourne les codes de la mode traditionnelle. À travers le mouvement punk, elle transforme les vêtements en un moyen de provoquer, de s'exprimer et de remettre les conventions en question.</p>
+      <p class="fem-role">S'habiller comme un acte de rébellion.</p>
+      <a href="https://www.vam.ac.uk/articles/vivienne-westwood" target="_blank" rel="noopener noreferrer">V&A / comprendre son héritage ↗</a>
+      <small class="fem-credit">Portrait : Mattia Passeri, 2008 · CC BY-SA 4.0 · recadrage pour la mise en page.</small>
+    </div>
+  </article>
+
+  <article class="fem-figure fem-cahun">
+    <div class="fem-photo">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Claude_Cahun_-_I_Am_in_Training_Don%27t_Kiss_Me.jpg" alt="Autoportrait de Claude Cahun, I Am in Training Don't Kiss Me, 1927">
+      <span class="fem-photo-tag">02 / IDENTITY AS A PERFORMANCE</span>
+    </div>
+    <div class="fem-figure-copy">
+      <div class="fem-figure-top"><span>02</span><span>1894—1954 / ARTIST·PHOTOGRAPHER</span></div>
+      <h3>CLAUDE<br>CAHUN</h3>
+      <p>À travers ses autoportraits, Claude Cahun joue avec les apparences et les représentations du masculin et du féminin. Son travail questionne l'identité et refuse de la réduire à une seule image.</p>
+      <p class="fem-role">Ne pas se laisser définir par une apparence.</p>
+      <a href="https://www.parismuseescollections.paris.fr/fr/musee-d-art-moderne/oeuvres/autoportrait-12" target="_blank" rel="noopener noreferrer">Paris Musées / autoportrait ↗</a>
+      <small class="fem-credit">Autoportrait, 1927 · Claude Cahun · domaine public, Wikimedia Commons.</small>
+    </div>
+  </article>
+
+  <article class="fem-figure fem-nana">
+    <div class="fem-photo fem-photo-reference" aria-label="Référence textuelle à Nana Osaki, sans image du personnage">
+      <span class="fem-photo-tag">03 / NANA OSAKI · AI YAZAWA</span>
+    </div>
+    <div class="fem-figure-copy">
+      <div class="fem-figure-top"><span>03</span><span>FICTION / AI YAZAWA</span></div>
+      <h3>NANA<br>OSAKI</h3>
+      <p>Nana Osaki bouscule les codes de la féminité par son style punk, son indépendance et son refus de se conformer aux attentes.</p>
+      <p class="fem-role">Ne pas avoir à choisir entre être féminine et être soi-même.</p>
+      <a href="https://www.viz.com/nana" target="_blank" rel="noopener noreferrer">VIZ / présentation officielle de NANA ↗</a>
+      <small class="fem-credit">Référence textuelle à Nana Osaki, personnage créé par Ai Yazawa. Aucun visuel du manga n'est reproduit ici.</small>
+    </div>
+  </article>
+</div>
+
+<div class="fem-ending">
+  <span>NO FIXED IMAGE / NO SINGLE WAY TO BE</span>
+  <p>Trois parcours, trois manières de déplacer les limites. La liberté n'a pas une seule silhouette.</p>
+  <span>— FEMININITY / PERSONAL ARCHIVE</span>
+</div>
+</section>
+<section class="love love-melancholy" id="love">
+<p class="kicker">05 / dernière pièce · pour Angel</p>
+<div class="heading"><h2>LOVE<span class="love-subtitle"> / MELANCHOLY</span></h2><span class="num">05—05</span></div>
+
+<div class="love-layout">
+  <div class="love-letter">
+    <span class="love-overline">A SMALL DEDICATION / PR—001</span>
+    <h3>À ANGEL<span>.</span></h3>
+    <p>Pour cette dernière partie, j'ai voulu réunir des images autour d'un univers qui me fait penser à toi. Une ambiance douce, un peu mélancolique, entre amour et nostalgie.</p>
+    <p>C'est une petite partie de ce projet que j'ai voulu te consacrer.</p>
+    <span class="love-signature">FIN / DÉBUT — PR—001</span>
+  </div>
+
+  <div class="love-archive" aria-label="Photographies anciennes autour de l'amour et de la mélancolie">
+    <figure class="love-photo love-photo-main">
+      <span class="love-photo-tag">01 / 1880s · TINTYPE</span>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/17/-Two_Young_Men%2C_One_Embracing_the_Other-_MET_DP700402.jpg" alt="Deux jeunes hommes, l'un enlacant l'autre, photographie au ferrotype anonyme, années 1880">
+      <figcaption><strong>[TWO YOUNG MEN, ONE EMBRACING THE OTHER]</strong><br>Photographe inconnu · années 1880 · The Metropolitan Museum of Art · CC0</figcaption>
+    </figure>
+
+    <figure class="love-photo love-photo-secondary">
+      <span class="love-photo-tag">02 / 1880–1890 · PARIS</span>
+      <img src="https://www.parismuseescollections.paris.fr/sites/default/files/styles/pm_diaporama/public/atoms/images/CAR/lpdp_58620-9.jpg?itok=UzUBoEuf" alt="Portrait photographique ancien d'un homme et d'une femme en costumes, dans un intérieur chargé de tableaux, album de la famille Cain">
+      <figcaption><strong>PORTRAIT D'UN COUPLE</strong><br>Photographe anonyme · 1880–1890 · Musée Carnavalet · CC0 Paris Musées</figcaption>
+    </figure>
+
+    <figure class="love-photo love-photo-third">
+      <span class="love-photo-tag">03 / 1860s · TINTYPE</span>
+      <img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/291903/1568514/main-image" alt="Deux jeunes hommes assis l'un près de l'autre, les bras autour des épaules, photographie au ferrotype avec rehauts de couleur, années 1860">
+      <figcaption><strong>[TWO YOUNG MEN SEATED WITH THEIR ARMS AROUND EACH OTHER]</strong><br>Photographe inconnu · années 1860 · The Metropolitan Museum of Art · CC0</figcaption>
+    </figure>
+
+    <figure class="love-photo love-photo-fourth">
+      <span class="love-photo-tag">04 / 1870s–80s · TINTYPE</span>
+      <img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/291897/1568504/main-image" alt="Deux jeunes hommes, l'un assis sur les genoux de l'autre, photographie au ferrotype, années 1870–1880">
+      <figcaption><strong>[TWO YOUNG MEN, ONE EMBRACING THE OTHER]</strong><br>Photographe inconnu · années 1870–1880 · The Metropolitan Museum of Art · CC0</figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="love-endline"><span>LOVE / MELANCHOLY</span><span>IMAGES · SOUVENIRS · ANGEL</span><span>PR—001 / 05</span></div>
+</section>
+</main>
+<section class="credits" id="credits"><h3>IMAGE SOURCES / CRÉDITS</h3><ul>
+<li>Henry Grant, <i>Punks at a Festival</i>, Hyde Park, 1980 — © Henry Grant Collection / London Museum, CC BY-NC 4.0.</li>
+<li>Charlie Llewellin, <i>Punk girl</i>, 2010 — CC BY-SA 2.0.</li>
+<li>Marc-Julien-Photography, <i>Albi Cathedral gothic choir screen</i>, 2025 — CC0 1.0.</li>
+<li>El Lissitzky, <i>Beat the Whites with the Red Wedge</i>, 1919 — domaine public.</li>
+<li>Jon Sullivan, <i>Highgate Cemetery Angel Statue</i>, 2016 — CC0 1.0.</li>
+<li>El Lissitzky, <i>Beat the Whites with the Red Wedge</i>, 1919 — domaine public. <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener noreferrer">Public Domain Mark</a>.</li>
+<li>Stas Lobov, <i>Rusakov Workers’ Club</i>, 2008 — <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Crédit et partage à l’identique requis.</li>
+<li>Konstantin Melnikov, <i>Melnikov house project</i>, 1927 — œuvre du domaine public ; reproduction signalée comme PD-Art sur Wikimedia Commons.</li>
+<li>Rich, <i>The Barbican</i>, photographie du Barbican Centre en noir et blanc, 7 mars 2009 — <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>. Crédit : Rich / Flickr ; image consultée sur Wikimedia Commons. Modifications : recadrage et intégration dans la mise en page.</li>
+<li>Pink Sherbet Photography, <i>Torn Ripped Wrinkled Damaged Paper</i>, 2012 — CC BY 2.0.</li>
+<li>Seth Whales, <i>Vivienne Westwood Shop with Orb logo</i>, Cardiff, 2014 — CC BY-SA 3.0.</li>
+<li><i>Bordures décoratives</i>, fragments de vitraux gothiques, XIIIe–XIVe siècles — domaine public.</li>
+<li>Tapio, <i>Tiling Chain Texture</i>, 2012 — CC0.</li>
+<li>Unknown photographer, <i>[Two Young Men, One Embracing the Other]</i>, 1880s — The Metropolitan Museum of Art, 2015.400.161 — CC0.</li>
+<li>Photographe anonyme, <i>Portrait d’un couple</i>, 1880–1890 — Musée Carnavalet / Paris Musées, PH40088-046 — CC0.</li>
+<li>Unknown (American), <i>[Two Young Men Seated with Their Arms Around Each Other]</i>, 1860s — The Metropolitan Museum of Art, 2015.400.169 — Public Domain / Open Access.</li>
+<li>Unknown (American), <i>[Two Young Men, One Embracing the Other]</i>, 1870s–80s — The Metropolitan Museum of Art, 2015.400.163 — Public Domain / Open Access.</li>
+<li>Andrey Kryuchenko, <i>Mosselprom building</i>, Moscou, 2013 — <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Recadrage et intégration dans la mise en page.</li>
+<li>Nikolay Karazin, <i>Morozko</i>, illustration de conte, 1889 — domaine public (Public Domain Mark).</li>
+<li>Odilon Redon, <i>L’Araignée qui pleure</i>, 1881 — reproduction d’une œuvre du domaine public (Public Domain Mark).</li>
+<li>Ivan Bilibin, <i>Baba Yaga</i>, illustration pour <i>Vassilissa la Belle</i>, vers 1900 — reproduction d’une œuvre du domaine public (Public Domain Mark).</li>
+<li>Mattia Passeri, <i>Vivienne Westwood</i>, 17 avril 2008 — <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Recadrage et intégration dans la mise en page.</li>
+<li>Claude Cahun, <i>I Am in Training, Don’t Kiss Me</i>, 1927 — domaine public (Public Domain Mark).</li>
+<li>El Lissitzky, <i>Stroitel’stvo Moskvy</i>, no. 5, mai 1929 — couverture de revue ; notice de collection MoMA et référence Wikimedia Commons.</li>
+</ul><p style="font-size:9px;line-height:1.6">Les liens ouvrent les fiches de source et les informations de droits. Les images restent hébergées par leurs dépôts d’origine.</p>
+<a href="https://www.londonmuseum.org.uk/collections/v/object-800616/punks-at-a-festival/">Henry Grant / London Museum</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Punk_girl.jpg">Charlie Llewellin</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Albi-cathedral-choir-screen-gothic-sculpture.jpg">Marc-Julien-Photography</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Beat_the_Whites_with_the_Red_Wedge.png">El Lissitzky</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Highgate_Cemetery_Angel_Statue.png">Jon Sullivan</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Beat_the_Whites_with_the_Red_Wedge.jpg">El Lissitzky / Red Wedge</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Rusakovs_club_melnikov.JPG">Stas Lobov / Rusakov Workers’ Club</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Melnikov_house_project.jpg">Konstantin Melnikov / project drawing</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Torn_Ripped_Wrinkled_Damaged_Paper_Free_High_Resolution_Texture_Creative_Commons_(8077074905).jpg">Pink Sherbet Photography</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Vivienne_Westwood_Shop_with_Orb_logo_above_brand_name_in_typical_letters.jpg">Seth Whales / Orb</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Bordures_d%C3%A9coratives.jpg">Gothic glass details</a> ·
+<a href="https://opengameart.org/content/tiling-chain-texture">Tapio / chain texture</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Mosselprom_building.jpg" target="_blank" rel="noopener noreferrer">Andrey Kryuchenko / Mosselprom</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Morozko_by_N.Karazin_(1889).jpg" target="_blank" rel="noopener noreferrer">Nikolay Karazin / Morozko</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Redon_crying-spider.jpg" target="_blank" rel="noopener noreferrer">Odilon Redon / L’Araignée qui pleure</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Bilibin._Baba_Yaga.jpg" target="_blank" rel="noopener noreferrer">Ivan Bilibin / Baba Yaga</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Vivienne_Westwood_by_Mattia_Passeri.jpg" target="_blank" rel="noopener noreferrer">Mattia Passeri / Vivienne Westwood</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Claude_Cahun_-_I_Am_in_Training_Don%27t_Kiss_Me.jpg" target="_blank" rel="noopener noreferrer">Claude Cahun / autoportrait</a> ·
+<a href="https://www.moma.org/collection/works/13962" target="_blank" rel="noopener noreferrer">MoMA / El Lissitzky, Stroitel’stvo Moskvy</a>
+</section>
+<footer><span>POUPÉE RUSSE / PR—001</span><span>Prototype de prévisualisation — non publié</span></footer>
+
+<dialog id="image-viewer" aria-label="Photographie agrandie">
+  <button class="viewer-close" type="button" aria-label="Fermer l’image agrandie">Fermer ×</button>
+  <img class="viewer-image" alt="">
+  <div class="viewer-caption"></div>
+</dialog>
+<script>
+(() => {
+  const viewer = document.getElementById('image-viewer');
+  if (!viewer) return;
+  const enlarged = viewer.querySelector('.viewer-image');
+  const caption = viewer.querySelector('.viewer-caption');
+  const close = viewer.querySelector('.viewer-close');
+  document.querySelectorAll('figure img').forEach((img) => {
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', (img.alt || 'Photographie') + ' — ouvrir en grand');
+    const open = () => {
+      enlarged.src = img.currentSrc || img.src;
+      enlarged.alt = img.alt || '';
+      caption.replaceChildren();
+      const originalCaption = img.closest('figure')?.querySelector('figcaption');
+      if (originalCaption) caption.append(originalCaption.cloneNode(true));
+      if (!originalCaption) caption.textContent = img.alt || '';
+      viewer.showModal();
+    };
+    img.addEventListener('click', open);
+    img.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        open();
+      }
+    });
+  });
+  close.addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', (event) => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('close', () => {
+    enlarged.removeAttribute('src');
+    caption.replaceChildren();
+  });
+})();
+</script>
+
+</body>
+</html>
