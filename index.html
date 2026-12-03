@@ -448,6 +448,25 @@ figure img{cursor:zoom-in}
  .love-photo-third{left:2%;bottom:2%;width:49%;height:42%}
  .love-photo-fourth{right:0;bottom:0;width:47%;height:40%}
 }
+
+/* Corrections de lisibilité et remplacement de la référence Barbican */
+.ug-quote{background:transparent!important;color:#d8d1c5!important;border:0!important;border-left:1px solid rgba(216,209,197,.45)!important;box-shadow:none!important;overflow:visible!important;transform:none!important;padding:14px 22px!important;justify-content:center}
+.ug-quote .quote-mark{font-size:clamp(30px,4vw,48px)!important;line-height:.7}
+.ug-quote p{font:clamp(14px,1.6vw,19px)/1.35 Georgia,serif!important;max-width:570px;margin:9px 0!important}
+.ug-quote small{font-size:8px;letter-spacing:.18em;text-transform:uppercase}
+.angelle-artwork .angelle-photo img{object-fit:contain;background:#e9e5dc;max-height:620px}
+.angelle-artwork .angelle-copy p{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.14em;line-height:1.6;text-transform:uppercase}
+.angelle-artwork .angelle-copy a{display:inline-block;margin-top:8px;font:9px Arial,Helvetica,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#c9c7bd;text-underline-offset:4px}
+@media(max-width:700px){
+ .ug-board{grid-template-rows:320px 220px 210px 180px}
+ .ug-quote{padding:10px 9px!important}
+ .ug-quote .quote-mark{font-size:34px!important}
+ .ug-quote p{font-size:13px!important;line-height:1.3!important;margin:6px 0!important}
+ .ug-quote small{font-size:7px;letter-spacing:.12em}
+ .angelle-artwork .angelle-photo img{max-height:440px}
+ .angelle-artwork .angelle-copy p{font-size:9px}
+}
+
 </style>
 </head>
 <body>
@@ -544,16 +563,17 @@ figure img{cursor:zoom-in}
 </div>
 
 
-<article class="angelle-architecture" aria-label="Texte dédié à Angel, inspiré par l'architecture du Barbican">
+<article class="angelle-architecture angelle-artwork" aria-label="Référence artistique : Black and Violet de Wassily Kandinsky">
   <figure class="angelle-photo">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/The_Barbican.jpg" alt="Photographie noir et blanc du Barbican Centre, architecture brutaliste, Rich, 2009">
-    <figcaption>THE BARBICAN · RICH · 2009 · CC BY 2.0</figcaption>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/63/Kandinsky_-_Black_and_Violet%2C_1923.jpg" alt="Black and Violet, peinture abstraite de Wassily Kandinsky, 1923">
+    <figcaption>BLACK AND VIOLET · WASSILY KANDINSKY · 1923 · DOMAINE PUBLIC</figcaption>
   </figure>
   <div class="angelle-index">ARCHIVE PERSONNELLE / ANGEL</div>
-  <div class="angelle-title">MONUMENTAL<br>PROPORTIONS<span>.</span></div>
+  <div class="angelle-title">BLACK AND<br>VIOLET<span>.</span></div>
   <div class="angelle-copy">
-    <p>L'alignement de ses poutres, la précision de ses angles, l'équilibre de ses proportions. Chaque ligne semble avoir été pensée pour trouver sa place dans un ensemble monumental.</p>
-    <p>Une architecture aussi imposante que la beauté qu'elle cherche à représenter.</p>
+    <p>WASSILY KANDINSKY · 1923</p>
+    <p>HUILE SUR TOILE · PEINTURE ABSTRAITE</p>
+    <a href="https://commons.wikimedia.org/wiki/File:Kandinsky_-_Black_and_Violet,_1923.jpg" target="_blank" rel="noopener noreferrer">ŒUVRE &amp; INFORMATIONS DE DROITS ↗</a>
   </div>
 </article>
 
@@ -698,8 +718,8 @@ figure img{cursor:zoom-in}
   <div class="love-archive" aria-label="Photographies anciennes autour de l'amour et de la mélancolie">
     <figure class="love-photo love-photo-main">
       <span class="love-photo-tag">01 / 1880s · TINTYPE</span>
-      <img src="https://upload.wikimedia.org/wikipedia/commons/1/17/-Two_Young_Men%2C_One_Embracing_the_Other-_MET_DP700402.jpg" alt="Deux jeunes hommes, l'un enlacant l'autre, photographie au ferrotype anonyme, années 1880">
-      <figcaption><strong>[TWO YOUNG MEN, ONE EMBRACING THE OTHER]</strong><br>Photographe inconnu · années 1880 · The Metropolitan Museum of Art · CC0</figcaption>
+      <img src="https://tile.loc.gov/storage-services/service/pnp/ppmsca/38900/38982v.jpg" alt="Deux femmes debout, les bras autour l'une de l'autre, s'embrassent, photographie de Frances Benjamin Johnston, vers 1890–1900">
+      <figcaption><strong>WOMEN KISSING</strong><br>Frances Benjamin Johnston · vers 1890–1900 · Library of Congress · aucune restriction connue sur la publication</figcaption>
     </figure>
 
     <figure class="love-photo love-photo-secondary">
@@ -710,14 +730,14 @@ figure img{cursor:zoom-in}
 
     <figure class="love-photo love-photo-third">
       <span class="love-photo-tag">03 / VERS 1900 · PORTRAIT</span>
-      <img src="https://cache.getarchive.net/Prod/thumb/cdn4/L3Bob3RvLzE5MDAvMDEvMDEvd2VsbHMtYW5kLXNhZW5nZXItMTAyNC5qcGc%3D/320/437/jpg" alt="Un homme et une femme debout près d'une fenêtre, photographie ancienne de Wells et Saenger">
-      <figcaption><strong>WELLS AND SAENGER</strong><br>Bain News Service · vers 1900 · Collection de la Library of Congress · aucune restriction connue</figcaption>
+      <img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/270306/593999/main-image" alt="Portrait photographique d'un homme et d'une femme assis ensemble sur un canapé, années 1860">
+      <figcaption><strong>[COUPLE ON A SETTEE]</strong><br>Photographe inconnu · années 1860 · The Metropolitan Museum of Art · domaine public</figcaption>
     </figure>
 
     <figure class="love-photo love-photo-fourth">
       <span class="love-photo-tag">04 / 1870s–80s · TINTYPE</span>
-      <img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/291897/1568504/main-image" alt="Deux jeunes hommes, l'un assis sur les genoux de l'autre, photographie au ferrotype, années 1870–1880">
-      <figcaption><strong>[TWO YOUNG MEN, ONE EMBRACING THE OTHER]</strong><br>Photographe inconnu · années 1870–1880 · The Metropolitan Museum of Art · CC0</figcaption>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/72/Two_women_embracing_and_kissing_%2826019388501%29.jpg" alt="Deux femmes en robe ancienne se tenant dans les bras et s'embrassant, photographie en noir et blanc">
+      <figcaption><strong>TWO WOMEN EMBRACING AND KISSING</strong><br>Oakenroad · photographie retrouvée · CC BY 2.0</figcaption>
     </figure>
   </div>
 </div>
@@ -739,10 +759,10 @@ figure img{cursor:zoom-in}
 <li>Seth Whales, <i>Vivienne Westwood Shop with Orb logo</i>, Cardiff, 2014 — CC BY-SA 3.0.</li>
 <li><i>Bordures décoratives</i>, fragments de vitraux gothiques, XIIIe–XIVe siècles — domaine public.</li>
 <li>Tapio, <i>Tiling Chain Texture</i>, 2012 — CC0.</li>
-<li>Unknown photographer, <i>[Two Young Men, One Embracing the Other]</i>, 1880s — The Metropolitan Museum of Art, 2015.400.161 — CC0.</li>
+<li>Frances Benjamin Johnston, <i>Women kissing</i>, vers 1890–1900 — Library of Congress, ppmsca 38982 — aucune restriction connue sur la publication.</li>
 <li>Photographe anonyme, <i>Portrait d’un couple</i>, 1880–1890 — Musée Carnavalet / Paris Musées, PH40088-046 — CC0.</li>
-<li>Bain News Service, <i>Wells and Saenger</i>, vers 1900 — photographie de la collection de la Library of Congress ; aucune restriction connue sur la publication, image consultée via PICRYL.</li>
-<li>Unknown (American), <i>[Two Young Men, One Embracing the Other]</i>, 1870s–80s — The Metropolitan Museum of Art, 2015.400.163 — Public Domain / Open Access.</li>
+<li>Unknown photographer, <i>[Couple on a Settee]</i>, années 1860 — The Metropolitan Museum of Art, 60.611.75 — domaine public / Open Access.</li>
+<li>Oakenroad, <i>Two women embracing and kissing</i>, photographie retrouvée — <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>. Crédit et lien vers la licence requis.</li>
 <li>Andrey Kryuchenko, <i>Mosselprom building</i>, Moscou, 2013 — <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Recadrage et intégration dans la mise en page.</li>
 <li>Nikolay Karazin, <i>Morozko</i>, illustration de conte, 1889 — domaine public (Public Domain Mark).</li>
 <li>Odilon Redon, <i>L’Araignée qui pleure</i>, 1881 — reproduction d’une œuvre du domaine public (Public Domain Mark).</li>
@@ -764,6 +784,10 @@ figure img{cursor:zoom-in}
 <a href="https://commons.wikimedia.org/wiki/File:Bordures_d%C3%A9coratives.jpg">Gothic glass details</a> ·
 <a href="https://opengameart.org/content/tiling-chain-texture">Tapio / chain texture</a> ·
 <a href="https://commons.wikimedia.org/wiki/File:Mosselprom_building.jpg" target="_blank" rel="noopener noreferrer">Andrey Kryuchenko / Mosselprom</a> ·
+<a href="https://www.loc.gov/item/2015647061/" target="_blank" rel="noopener noreferrer">Frances Benjamin Johnston / Women kissing</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Two_women_embracing_and_kissing_(26019388501).jpg" target="_blank" rel="noopener noreferrer">Oakenroad / Two women embracing and kissing</a> ·
+<a href="https://www.metmuseum.org/art/collection/search/270306" target="_blank" rel="noopener noreferrer">The Met / Couple on a Settee</a> ·
+<a href="https://commons.wikimedia.org/wiki/File:Kandinsky_-_Black_and_Violet,_1923.jpg" target="_blank" rel="noopener noreferrer">Wassily Kandinsky / Black and Violet</a> ·
 <a href="https://commons.wikimedia.org/wiki/File:Morozko_by_N.Karazin_(1889).jpg" target="_blank" rel="noopener noreferrer">Nikolay Karazin / Morozko</a> ·
 <a href="https://commons.wikimedia.org/wiki/File:Redon_crying-spider.jpg" target="_blank" rel="noopener noreferrer">Odilon Redon / L’Araignée qui pleure</a> ·
 <a href="https://commons.wikimedia.org/wiki/File:Bilibin._Baba_Yaga.jpg" target="_blank" rel="noopener noreferrer">Ivan Bilibin / Baba Yaga</a> ·
