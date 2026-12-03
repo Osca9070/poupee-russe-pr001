@@ -202,16 +202,19 @@ body,main,section,article,figure,figcaption,p,a,small,span,strong{overflow-wrap:
 
 
 /* FASHION — trois références choisies, crédits et accès aux originaux */
-.fashion-selected{display:grid;grid-template-columns:1.05fr .95fr .95fr;gap:18px;margin:6vh 0 2vh;align-items:stretch}
-.fashion-ref{position:relative;min-height:290px;padding:18px 16px 15px;background:#e9e5dc;color:#171715;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:9px 11px 0 rgba(0,0,0,.28)}
-.fashion-ref:nth-child(2){background:#d52c25;color:#171715;transform:rotate(2deg);margin-top:24px}
-.fashion-ref:nth-child(3){background:#252522;color:#e9e5dc;transform:rotate(-2deg);margin-top:-12px}
+.fashion-selected{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:6vh 0 2vh;align-items:stretch}
+.fashion-ref{position:relative;min-height:430px;padding:18px 16px 15px;background:#e9e5dc;color:#171715;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:9px 11px 0 rgba(0,0,0,.28)}
+.fashion-ref.fashion-goth{background:#252522;color:#e9e5dc;transform:rotate(-1.5deg);margin-top:20px}
+.fashion-ref.fashion-punk{transform:rotate(1deg)}
 .fashion-ref .ref-no{font-size:10px;letter-spacing:.18em;border-bottom:1px solid currentColor;padding-bottom:9px}
-.fashion-ref h3{font-size:clamp(25px,3.8vw,48px);line-height:.85;letter-spacing:-.08em;text-transform:uppercase;margin:24px 0 10px}
-.fashion-ref p{font-size:10px;line-height:1.5;max-width:230px}
-.fashion-ref a{font-size:9px;letter-spacing:.12em;text-transform:uppercase;text-underline-offset:3px;margin-top:18px}
-.fashion-ref .rights{font-size:8px;letter-spacing:.1em;text-transform:uppercase;border-top:1px solid currentColor;padding-top:9px}
-@media(max-width:700px){.fashion-selected{grid-template-columns:1fr 1fr;gap:12px}.fashion-ref{min-height:235px;padding:13px}.fashion-ref:first-child{grid-column:1/3;min-height:190px}.fashion-ref:nth-child(2),.fashion-ref:nth-child(3){margin-top:0}}
+.fashion-ref h3{font-size:clamp(25px,3.8vw,48px);line-height:.85;letter-spacing:-.08em;text-transform:uppercase;margin:18px 0 10px}
+.fashion-ref p{font-size:10px;line-height:1.5;max-width:280px}
+.fashion-ref a{font-size:9px;letter-spacing:.12em;text-transform:uppercase;text-underline-offset:3px;margin-top:12px}
+.fashion-ref .rights{font-size:8px;letter-spacing:.1em;text-transform:uppercase;border-top:1px solid currentColor;padding-top:9px;margin-bottom:8px}
+.fashion-ref .ref-image{position:relative;height:190px;margin:14px 0 6px;overflow:hidden;background:#171715}
+.fashion-ref .ref-image img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(100%) contrast(1.12)}
+.fashion-ref .ref-image figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 7px 6px;background:linear-gradient(transparent,rgba(0,0,0,.86));color:#fff;font-size:7px;letter-spacing:.12em}
+@media(max-width:700px){.fashion-selected{grid-template-columns:1fr;gap:16px}.fashion-ref{min-height:390px;padding:13px}.fashion-ref.fashion-punk,.fashion-ref.fashion-goth{margin-top:0}.fashion-ref .ref-image{height:180px}}
 
 /* 002 — palette harmonisée avec l’identité PR—001 : charbon, ivoire, rouge, béton */
 #avant-garde.redfield{background:#171715;color:#e9e5dc}
@@ -507,24 +510,27 @@ figure img{cursor:zoom-in}
 </section>
 <div class="ticker"><span>FASHION — FORM — NOISE — IMAGE — LOVE — CONSTRUCT / DECONSTRUCT —&nbsp;</span><span>FASHION — FORM — NOISE — IMAGE — LOVE — CONSTRUCT / DECONSTRUCT —&nbsp;</span></div>
 <section id="fashion">
-<p class="kicker">01 / silhouettes · textile · attitude</p>
+<p class="kicker">01 / punk · gothique · archives</p>
 <div class="heading"><h2>FASHION<span style="color:var(--red)">.</span></h2><span class="num">01—05</span></div>
-<p class="section-copy">Silhouettes construites, lignes cassées, volumes inattendus : la mode devient une façon de prendre sa place dans l’image.</p>
-<div class="fashion-selected" aria-label="Les trois références sélectionnées pour Fashion">
-  <article class="fashion-ref">
-    <div class="ref-no">01 / SEDITIONARIES · 1977</div>
-    <div><h3>THE<br>SHOP<br>THAT<br>SHOOK IT</h3><p>Vivienne Westwood & Malcolm McLaren — la première période punk, les vêtements imprimés, la boutique et l’attitude.</p></div>
-    <div><div class="rights">Référence de collection · droits à confirmer pour toute reproduction</div><a href="https://museedestissus.fr/media/VW_Cartels_detailles.pdf#page=4" target="_blank" rel="noopener noreferrer">Voir la référence Seditionaries ↗</a></div>
+<p class="section-copy">Punk, gothique : deux scènes, deux langages. Le vêtement devient signe, assemblage, attitude.</p>
+<div class="fashion-selected" aria-label="Références punk et gothiques">
+  <article class="fashion-ref fashion-punk">
+    <div class="ref-no">01 / PUNK · c.1984</div>
+    <figure class="ref-image">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Found_punk_c1984.jpg" alt="Photographie d’archive d’une personne de la scène punk, vers 1984, Christopher Thompson">
+      <figcaption>CHRISTOPHER THOMPSON / PHILADELPHIA / c.1984</figcaption>
+    </figure>
+    <div><h3>PUNK<br>ARCHIVE</h3><p>Cuir, cheveux dressés, vêtements détournés. Une esthétique née dans la rue et les scènes musicales.</p></div>
+    <div><div class="rights">Christopher Thompson · CC BY-SA 2.0</div><a href="https://commons.wikimedia.org/wiki/File:Found_punk_c1984.jpg" target="_blank" rel="noopener noreferrer">Photo, source & licence ↗</a></div>
   </article>
-  <article class="fashion-ref">
-    <div class="ref-no">06 / DESIGNERS · 1981</div>
-    <div><h3>WESTWOOD<br>×<br>McLAREN</h3><p>Portrait de Vivienne Westwood et Malcolm McLaren à leur défilé, Olympia, 22 octobre 1981. Photo : Brendan Monks / Mirrorpix.</p></div>
-    <div><div class="rights">Getty Images · licence Rights-managed · non intégrée sans licence</div><a href="https://www.gettyimages.co.uk/detail/news-photo/vivienne-westwood-and-malcolm-mclaren-at-her-fashion-show-news-photo/637774396" target="_blank" rel="noopener noreferrer">Voir la photo originale ↗</a></div>
-  </article>
-  <article class="fashion-ref">
-    <div class="ref-no">09 / GOTH GIRLS · LONDON · 1980s</div>
-    <div><h3>GOTH<br>GIRLS</h3><p>Deux jeunes femmes dans la scène gothique londonienne du début des années 1980. Photo : Erica Echenberg / Redferns.</p></div>
-    <div><div class="rights">Getty Images · licence Rights-managed · non intégrée sans licence</div><a href="https://www.gettyimages.co.uk/detail/news-photo/two-young-women-wearing-goth-fashions-and-make-up-london-news-photo/540143524" target="_blank" rel="noopener noreferrer">Voir la photo originale ↗</a></div>
+  <article class="fashion-ref fashion-goth">
+    <div class="ref-no">02 / GOTH GIRLS · LONDON · 1980s</div>
+    <figure class="ref-image">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mode-goth-p1010533.jpg" alt="Détail de mode gothique photographié par Rama, avec l’autorisation du magasin Maniak à Lausanne">
+      <figcaption>RAMA / ÉLÉMENTS DE MODE GOTH / CC BY-SA 2.0 FR</figcaption>
+    </figure>
+    <div><h3>GOTH<br>GIRLS</h3><p>Noir, maquillage, matières et détails. Une autre scène, une autre façon de composer avec les vêtements.</p></div>
+    <div><div class="rights">Photo d’archive : Erica Echenberg / Redferns · Getty Images · licence à obtenir</div><a href="https://www.gettyimages.co.uk/detail/news-photo/two-young-women-wearing-goth-fashions-and-make-up-london-news-photo/540143524" target="_blank" rel="noopener noreferrer">Voir la photo Goth Girls ↗</a><br><a href="https://commons.wikimedia.org/wiki/File:Mode-goth-p1010533.jpg" target="_blank" rel="noopener noreferrer">Détail gothique : source & licence ↗</a></div>
   </article>
 </div>
 
