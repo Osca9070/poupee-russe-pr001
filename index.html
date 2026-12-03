@@ -430,6 +430,20 @@ figure img{cursor:zoom-in}
 #image-viewer .viewer-caption a{color:inherit;text-underline-offset:3px}
 @media(max-width:700px){#image-viewer{width:96vw;padding:10px}#image-viewer .viewer-image{max-height:72svh}#image-viewer .viewer-caption{font-size:9px}}
 
+
+/* LOVE archive: four real photographs, no link-only card */
+.love-archive{min-height:690px}
+.love-photo-main{left:1%;top:2%;width:43%;height:53%;transform:rotate(-5deg);z-index:2}
+.love-photo-secondary{right:1%;top:4%;width:43%;height:50%;transform:rotate(4deg);z-index:3}
+.love-photo-third{left:9%;bottom:1%;width:43%;height:48%;transform:rotate(2deg);z-index:4}
+.love-photo-fourth{right:2%;bottom:0;width:42%;height:47%;transform:rotate(-3deg);z-index:5}
+@media(max-width:700px){
+ .love-archive{min-height:650px}
+ .love-photo-main{left:0;top:3%;width:52%;height:43%}
+ .love-photo-secondary{right:0;top:8%;width:48%;height:42%}
+ .love-photo-third{left:2%;bottom:2%;width:49%;height:42%}
+ .love-photo-fourth{right:0;bottom:0;width:47%;height:40%}
+}
 </style>
 </head>
 <body>
@@ -686,12 +700,17 @@ figure img{cursor:zoom-in}
       <figcaption><strong>PORTRAIT D'UN COUPLE</strong><br>Photographe anonyme · 1880–1890 · Musée Carnavalet · CC0 Paris Musées</figcaption>
     </figure>
 
-    <a class="love-archive-note" href="https://collections.musee-mccord-stewart.ca/en/objects/418672/portrait-dun-couple-non-identifie-lachine-quebec-190119" target="_blank" rel="noopener noreferrer">
-      <span>03 / 1901–1920 · LACHINE</span>
-      <strong>ALFRED CHARBONNEAU</strong>
-      <small>Portrait d'un couple non identifié · McCord Museum · Domaine public</small>
-      <em>CONSULTER L'ARCHIVE ↗</em>
-    </a>
+    <figure class="love-photo love-photo-third">
+      <span class="love-photo-tag">03 / 1860s · TINTYPE</span>
+      <img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/291903/1568514/main-image" alt="Deux jeunes hommes assis l'un près de l'autre, les bras autour des épaules, photographie au ferrotype avec rehauts de couleur, années 1860">
+      <figcaption><strong>[TWO YOUNG MEN SEATED WITH THEIR ARMS AROUND EACH OTHER]</strong><br>Photographe inconnu · années 1860 · The Metropolitan Museum of Art · CC0</figcaption>
+    </figure>
+
+    <figure class="love-photo love-photo-fourth">
+      <span class="love-photo-tag">04 / 1870s–80s · TINTYPE</span>
+      <img src="https://collectionapi.metmuseum.org/api/collection/v1/iiif/291897/1568504/main-image" alt="Deux jeunes hommes, l'un assis sur les genoux de l'autre, photographie au ferrotype, années 1870–1880">
+      <figcaption><strong>[TWO YOUNG MEN, ONE EMBRACING THE OTHER]</strong><br>Photographe inconnu · années 1870–1880 · The Metropolitan Museum of Art · CC0</figcaption>
+    </figure>
   </div>
 </div>
 
@@ -714,7 +733,8 @@ figure img{cursor:zoom-in}
 <li>Tapio, <i>Tiling Chain Texture</i>, 2012 — CC0.</li>
 <li>Unknown photographer, <i>[Two Young Men, One Embracing the Other]</i>, 1880s — The Metropolitan Museum of Art, 2015.400.161 — CC0.</li>
 <li>Photographe anonyme, <i>Portrait d’un couple</i>, 1880–1890 — Musée Carnavalet / Paris Musées, PH40088-046 — CC0.</li>
-<li>Alfred Charbonneau, <i>Portrait of an unidentified couple, Lachine, Quebec</i>, 1901–1920 — McCord Museum, M2017.46.2.1144 — domaine public (référence liée dans la page).</li>
+<li>Unknown (American), <i>[Two Young Men Seated with Their Arms Around Each Other]</i>, 1860s — The Metropolitan Museum of Art, 2015.400.169 — Public Domain / Open Access.</li>
+<li>Unknown (American), <i>[Two Young Men, One Embracing the Other]</i>, 1870s–80s — The Metropolitan Museum of Art, 2015.400.163 — Public Domain / Open Access.</li>
 <li>Andrey Kryuchenko, <i>Mosselprom building</i>, Moscou, 2013 — <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Recadrage et intégration dans la mise en page.</li>
 <li>Nikolay Karazin, <i>Morozko</i>, illustration de conte, 1889 — domaine public (Public Domain Mark).</li>
 <li>Odilon Redon, <i>L’Araignée qui pleure</i>, 1881 — reproduction d’une œuvre du domaine public (Public Domain Mark).</li>
