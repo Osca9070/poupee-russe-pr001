@@ -403,6 +403,17 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
  .love-endline{font-size:7px;margin-top:4vh}
 }
 
+
+/* Image viewer — ouverture des photographies avec leur légende et leurs sources */
+figure img{cursor:zoom-in}
+#image-viewer{width:min(94vw,1100px);max-width:1100px;max-height:92svh;padding:16px;border:1px solid #777;background:#171715;color:#e9e5dc;box-shadow:0 20px 80px #000}
+#image-viewer::backdrop{background:rgba(0,0,0,.88);backdrop-filter:blur(5px)}
+#image-viewer .viewer-close{display:block;margin:0 0 12px auto;padding:10px 14px;border:1px solid #777;background:transparent;color:#e9e5dc;font:inherit;font-size:10px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+#image-viewer .viewer-image{display:block;max-width:100%;max-height:72svh;width:auto;height:auto;margin:0 auto;object-fit:contain}
+#image-viewer .viewer-caption{max-width:850px;margin:14px auto 2px;font-size:10px;line-height:1.55;letter-spacing:.06em;color:#d0c2a8}
+#image-viewer .viewer-caption a{color:inherit;text-underline-offset:3px}
+@media(max-width:700px){#image-viewer{width:96vw;padding:10px}#image-viewer .viewer-image{max-height:72svh}#image-viewer .viewer-caption{font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -718,5 +729,50 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
 <a href="https://www.moma.org/collection/works/13962" target="_blank" rel="noopener noreferrer">MoMA / El Lissitzky, Stroitel’stvo Moskvy</a>
 </section>
 <footer><span>POUPÉE RUSSE / PR—001</span><span>Prototype de prévisualisation — non publié</span></footer>
+
+<dialog id="image-viewer" aria-label="Photographie agrandie">
+  <button class="viewer-close" type="button" aria-label="Fermer l’image agrandie">Fermer ×</button>
+  <img class="viewer-image" alt="">
+  <div class="viewer-caption"></div>
+</dialog>
+<script>
+(() => {
+  const viewer = document.getElementById('image-viewer');
+  if (!viewer) return;
+  const enlarged = viewer.querySelector('.viewer-image');
+  const caption = viewer.querySelector('.viewer-caption');
+  const close = viewer.querySelector('.viewer-close');
+  document.querySelectorAll('figure img').forEach((img) => {
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', (img.alt || 'Photographie') + ' — ouvrir en grand');
+    const open = () => {
+      enlarged.src = img.currentSrc || img.src;
+      enlarged.alt = img.alt || '';
+      caption.replaceChildren();
+      const originalCaption = img.closest('figure')?.querySelector('figcaption');
+      if (originalCaption) caption.append(originalCaption.cloneNode(true));
+      if (!originalCaption) caption.textContent = img.alt || '';
+      viewer.showModal();
+    };
+    img.addEventListener('click', open);
+    img.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        open();
+      }
+    });
+  });
+  close.addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', (event) => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('close', () => {
+    enlarged.removeAttribute('src');
+    caption.replaceChildren();
+  });
+})();
+</script>
+
 </body>
 </html>
