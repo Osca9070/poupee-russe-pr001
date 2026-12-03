@@ -109,6 +109,22 @@ footer{padding:24px 5vw;display:flex;justify-content:space-between;gap:20px;flex
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+/* Mobile readability: keep complete words visible instead of clipping headings and labels */
+*{min-width:0}
+body,main,section,article,figure,figcaption,p,a,small,span,strong{overflow-wrap:break-word;word-break:normal;hyphens:none}
+.heading{min-width:0}
+.heading h2{max-width:100%;min-width:0}
+@media(max-width:700px){
+  .heading h2{font-size:clamp(40px,10.8vw,72px);line-height:.9;letter-spacing:-.07em}
+  #underground h2{font-size:clamp(39px,10.2vw,66px);line-height:.9;letter-spacing:-.075em}
+  .love-melancholy .heading h2{font-size:clamp(52px,16vw,92px)}
+  .love-melancholy .heading h2 .love-subtitle{font-size:clamp(15px,4.2vw,23px);letter-spacing:.08em}
+  .avant-note span{white-space:normal}
+  .fem-photo-reference{display:flex;align-items:flex-start;background:#171715;border:1px solid #777}
+  .fem-photo-reference .fem-photo-tag{position:relative;left:auto;top:auto;margin:9px}
+}
+
+
 .archive-photo{display:block;position:relative;padding:0!important;overflow:hidden;background:#111!important;border:1px solid rgba(233,229,220,.25);min-height:180px}
 .archive-photo img{display:block;width:100%;height:100%;min-height:inherit;object-fit:cover;filter:grayscale(100%) contrast(1.13);transition:filter .25s,transform .5s}
 .archive-photo:hover img{filter:grayscale(35%) contrast(1.08);transform:scale(1.035)}
@@ -510,8 +526,8 @@ figure img{cursor:zoom-in}
 </div>
 
 
-<article class="angelle-architecture" aria-label="Texte dédié à Angèle, inspiré par l'architecture du Barbican">
-  <div class="angelle-index">ARCHIVE PERSONNELLE / ANGÈLE</div>
+<article class="angelle-architecture" aria-label="Texte dédié à Angel, inspiré par l'architecture du Barbican">
+  <div class="angelle-index">ARCHIVE PERSONNELLE / ANGEL</div>
   <div class="angelle-title">MONUMENTAL<br>PROPORTIONS<span>.</span></div>
   <div class="angelle-copy">
     <p>L'alignement de ses poutres, la précision de ses angles, l'équilibre de ses proportions. Chaque ligne semble avoir été pensée pour trouver sa place dans un ensemble monumental.</p>
@@ -624,9 +640,8 @@ figure img{cursor:zoom-in}
   </article>
 
   <article class="fem-figure fem-nana">
-    <div class="fem-photo">
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Punk_girl.jpg" alt="Portrait photographique d'une jeune femme dans une esthétique punk, Charlie Llewellin, 2010 — référence d'ambiance, pas une représentation de Nana Osaki">
-      <span class="fem-photo-tag">03 / MUSIC · STYLE · INDEPENDENCE</span>
+    <div class="fem-photo fem-photo-reference" aria-label="Référence textuelle à Nana Osaki, sans image du personnage">
+      <span class="fem-photo-tag">03 / NANA OSAKI · AI YAZAWA</span>
     </div>
     <div class="fem-figure-copy">
       <div class="fem-figure-top"><span>03</span><span>FICTION / AI YAZAWA</span></div>
@@ -634,7 +649,7 @@ figure img{cursor:zoom-in}
       <p>Nana Osaki bouscule les codes de la féminité par son style punk, son indépendance et son refus de se conformer aux attentes.</p>
       <p class="fem-role">Ne pas avoir à choisir entre être féminine et être soi-même.</p>
       <a href="https://www.viz.com/nana" target="_blank" rel="noopener noreferrer">VIZ / présentation officielle de NANA ↗</a>
-      <small class="fem-credit">Image d'ambiance : Charlie Llewellin, <i>Punk girl</i>, 2010 · CC BY-SA 2.0. Ce portrait n'est pas Nana Osaki ; l'illustration originale du manga n'est pas reproduite.</small>
+      <small class="fem-credit">Référence textuelle à Nana Osaki, personnage créé par Ai Yazawa. Aucun visuel du manga n'est reproduit ici.</small>
     </div>
   </article>
 </div>
